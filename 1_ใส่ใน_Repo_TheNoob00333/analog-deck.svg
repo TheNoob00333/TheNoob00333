@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="100%" height="100%">
+  <defs>
+    <!-- Warm metallic body gradient -->
+    <linearGradient id="chassisGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#24211E" />
+      <stop offset="100%" stop-color="#191715" />
+    </linearGradient>
+
+    <!-- Warm cream cassette label card -->
+    <linearGradient id="paperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3EDE0" />
+      <stop offset="100%" stop-color="#E6DEC8" />
+    </linearGradient>
+
+    <!-- Smoked acrylic tape window -->
+    <linearGradient id="windowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141210" />
+      <stop offset="50%" stop-color="#1F1C18" />
+      <stop offset="100%" stop-color="#12100E" />
+    </linearGradient>
+
+    <!-- Warm VU meter backlight -->
+    <radialGradient id="vuGlow" cx="50%" cy="85%" r="75%">
+      <stop offset="0%" stop-color="#F6C97A" />
+      <stop offset="65%" stop-color="#E3A44E" />
+      <stop offset="100%" stop-color="#B87628" />
+    </radialGradient>
+
+    <!-- Subtle analog grain -->
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise" />
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over" />
+    </filter>
+
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <!-- Outer Brushed Charcoal Deck Chassis -->
+  <rect width="900" height="300" rx="14" fill="url(#chassisGrad)" stroke="#38332E" stroke-width="2" />
+  <rect x="8" y="8" width="884" height="284" rx="10" fill="none" stroke="#110F0E" stroke-width="1.5" />
+
+  <!-- Corner Flathead Screws -->
+  <g fill="#2E2A26" stroke="#12100E" stroke-width="1">
+    <circle cx="26" cy="26" r="5" />
+    <line x1="22.5" y1="26" x2="29.5" y2="26" stroke="#47413B" stroke-width="1.2" />
+    <circle cx="874" cy="26" r="5" />
+    <line x1="870.5" y1="24" x2="877.5" y2="28" stroke="#47413B" stroke-width="1.2" />
+    <circle cx="26" cy="274" r="5" />
+    <line x1="23" y1="271.5" x2="29" y2="276.5" stroke="#47413B" stroke-width="1.2" />
+    <circle cx="874" cy="274" r="5" />
+    <line x1="870.5" y1="274" x2="877.5" y2="274" stroke="#47413B" stroke-width="1.2" />
+  </g>
+
+  <!-- LEFT: Warm Cream J-Card Index Label -->
+  <g filter="url(#softShadow)">
+    <rect x="44" y="34" width="490" height="232" rx="8" fill="url(#paperGrad)" />
+    <!-- Vintage Orange & Olive Header Stripes on J-Card -->
+    <path d="M 44 42 Q 44 34 52 34 L 526 34 Q 534 34 534 42 L 534 54 L 44 54 Z" fill="#D45333" />
+    <rect x="44" y="54" width="490" height="8" fill="#E0943A" />
+    <rect x="44" y="62" width="490" height="5" fill="#4A453E" />
+
+    <!-- Ruled Notebook Lines -->
+    <line x1="68" y1="142" x2="510" y2="142" stroke="#D5CCB8" stroke-width="1" />
+    <line x1="68" y1="176" x2="510" y2="176" stroke="#D5CCB8" stroke-width="1" />
+    <line x1="68" y1="210" x2="510" y2="210" stroke="#D5CCB8" stroke-width="1" />
+
+    <!-- Side A Stamp Box -->
+    <rect x="68" y="82" width="38" height="38" rx="4" fill="#211E1B" />
+    <text x="87" y="108" text-anchor="middle" fill="#F3EDE0" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="bold">A</text>
+
+    <!-- Name & Subtitle -->
+    <text x="120" y="103" fill="#1F1C19" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="bold" letter-spacing="0.5">TheNoob00333</text>
+    <text x="121" y="121" fill="#6E6659" font-family="'Courier New', Courier, monospace" font-size="12" font-weight="bold" letter-spacing="1">INDEX CARD  ·  BANGKOK, TH</text>
+
+    <!-- Typewritten Notes on Ruled Lines -->
+    <text x="70" y="164" fill="#2E2A25" font-family="'Courier New', Courier, monospace" font-size="13.5" font-weight="bold">Web craft, small scripts &amp; personal tools.</text>
+    <text x="70" y="198" fill="#524B42" font-family="'Courier New', Courier, monospace" font-size="12.5">Built slowly by hand — things worth keeping.</text>
+
+    <!-- Bottom Cassette Specs -->
+    <text x="70" y="245" fill="#7D7466" font-family="'Courier New', Courier, monospace" font-size="11" font-weight="bold">CR-O2  70µs EQ  ·  90 MIN</text>
+    <rect x="424" y="232" width="86" height="19" rx="3" fill="none" stroke="#A69C8A" stroke-width="1" />
+    <text x="467" y="245" text-anchor="middle" fill="#5C5549" font-family="'Courier New', Courier, monospace" font-size="10" font-weight="bold">NO. 00333</text>
+  </g>
+
+  <!-- RIGHT TOP: Smoked Tape Reel Window -->
+  <g filter="url(#softShadow)">
+    <rect x="560" y="34" width="296" height="132" rx="8" fill="url(#windowGrad)" stroke="#38332E" stroke-width="1.5" />
+    <!-- Inner brass/cream scale plate -->
+    <rect x="646" y="88" width="124" height="24" rx="3" fill="#23201C" stroke="#3A342D" stroke-width="1" />
+    <line x1="658" y1="100" x2="758" y2="100" stroke="#7A7062" stroke-width="1" stroke-dasharray="2 6" />
+    <text x="708" y="82" text-anchor="middle" fill="#8C8173" font-family="'Courier New', Courier, monospace" font-size="9" letter-spacing="1.5">TAPE TRANSPORT</text>
+
+    <!-- Magnetic Tape Ribbon Path -->
+    <path d="M 622 65 L 794 65" stroke="#3B2B22" stroke-width="1.5" opacity="0.7" />
+
+    <!-- Left Spinning Reel -->
+    <g transform="translate(622, 100)">
+      <circle cx="0" cy="0" r="39" fill="#261F1B" stroke="#3B312B" stroke-width="1" />
+      <circle cx="0" cy="0" r="24" fill="#EAE2D0" stroke="#181512" stroke-width="2" />
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite" />
+        <line x1="0" y1="-22" x2="0" y2="-11" stroke="#181512" stroke-width="3.5" />
+        <line x1="19" y1="11" x2="9.5" y2="5.5" stroke="#181512" stroke-width="3.5" />
+        <line x1="-19" y1="11" x2="-9.5" y2="5.5" stroke="#181512" stroke-width="3.5" />
+        <circle cx="0" cy="0" r="8" fill="#181512" />
+        <circle cx="0" cy="-15" r="2" fill="#D45333" />
+      </g>
+    </g>
+
+    <!-- Right Spinning Reel -->
+    <g transform="translate(794, 100)">
+      <circle cx="0" cy="0" r="33" fill="#261F1B" stroke="#3B312B" stroke-width="1" />
+      <circle cx="0" cy="0" r="24" fill="#EAE2D0" stroke="#181512" stroke-width="2" />
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7.5s" repeatCount="indefinite" />
+        <line x1="0" y1="-22" x2="0" y2="-11" stroke="#181512" stroke-width="3.5" />
+        <line x1="19" y1="11" x2="9.5" y2="5.5" stroke="#181512" stroke-width="3.5" />
+        <line x1="-19" y1="11" x2="-9.5" y2="5.5" stroke="#181512" stroke-width="3.5" />
+        <circle cx="0" cy="0" r="8" fill="#181512" />
+      </g>
+    </g>
+  </g>
+
+  <!-- RIGHT BOTTOM LEFT: Warm Backlit Analog VU Meter -->
+  <g filter="url(#softShadow)">
+    <rect x="560" y="182" width="176" height="84" rx="7" fill="url(#vuGlow)" stroke="#38332E" stroke-width="2" />
+    <!-- VU Scale Arc -->
+    <path d="M 582 246 A 75 75 0 0 1 686 236" fill="none" stroke="#2B2114" stroke-width="1.5" />
+    <path d="M 686 236 A 75 75 0 0 1 714 246" fill="none" stroke="#B82918" stroke-width="2.5" />
+    <text x="584" y="232" fill="#2B2114" font-family="'Courier New', Courier, monospace" font-size="8.5" font-weight="bold">-20  -10  -3   0</text>
+    <text x="692" y="232" fill="#B82918" font-family="'Courier New', Courier, monospace" font-size="8.5" font-weight="bold">+3</text>
+    <text x="648" y="214" text-anchor="middle" fill="#3D2E1A" font-family="Georgia, serif" font-size="11" font-weight="bold" letter-spacing="2">VU</text>
+
+    <!-- Oscillating VU Needle -->
+    <g transform="translate(648, 268)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-28; 12; -6; 24; -14; 18; -28" keyTimes="0; 0.18; 0.36; 0.55; 0.72; 0.88; 1" dur="4.2s" repeatCount="indefinite" />
+        <line x1="0" y1="0" x2="0" y2="-66" stroke="#1E1710" stroke-width="1.8" stroke-linecap="round" />
+      </g>
+      <circle cx="0" cy="0" r="10" fill="#1F1B18" />
+    </g>
+    <!-- Inner bezel mask -->
+    <rect x="560" y="182" width="176" height="84" rx="7" fill="none" stroke="#191613" stroke-width="3" />
+  </g>
+
+  <!-- RIGHT BOTTOM RIGHT: Mechanical Counter & Warm Amber Pilot Lamp -->
+  <g>
+    <rect x="750" y="182" width="106" height="84" rx="7" fill="#141210" stroke="#332E29" stroke-width="1.5" />
+    <!-- 3-Digit Mechanical Tape Counter -->
+    <rect x="765" y="196" width="76" height="28" rx="3" fill="#0B0A09" stroke="#2D2824" stroke-width="1" />
+    <line x1="790" y1="196" x2="790" y2="224" stroke="#24201C" stroke-width="1" />
+    <line x1="815" y1="196" x2="815" y2="224" stroke="#24201C" stroke-width="1" />
+    <text x="777.5" y="215" text-anchor="middle" fill="#EAE2D0" font-family="'Courier New', Courier, monospace" font-size="15" font-weight="bold">0</text>
+    <text x="802.5" y="215" text-anchor="middle" fill="#EAE2D0" font-family="'Courier New', Courier, monospace" font-size="15" font-weight="bold">3</text>
+    <text x="827.5" y="215" text-anchor="middle" fill="#D45333" font-family="'Courier New', Courier, monospace" font-size="15" font-weight="bold">3</text>
+
+    <!-- Warm Pilot Lamp -->
+    <circle cx="774" cy="246" r="5" fill="#D45333">
+      <animate attributeName="opacity" values="0.95;0.55;0.95" dur="3.2s" repeatCount="indefinite" />
+    </circle>
+    <text x="786" y="250" fill="#9E9383" font-family="'Courier New', Courier, monospace" font-size="10" font-weight="bold">PLAY</text>
+  </g>
+</svg>
