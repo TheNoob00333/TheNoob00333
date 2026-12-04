@@ -49,4 +49,8 @@
 #### ฮอมขวัญ — Hom Kwan
 <table><tr><td width="33%"><a href="works/homkwan-01.webp"><img src="works/homkwan-01.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-02.webp"><img src="works/homkwan-02.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-03.webp"><img src="works/homkwan-03.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/homkwan-04.webp"><img src="works/homkwan-04.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-05.webp"><img src="works/homkwan-05.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-06.webp"><img src="works/homkwan-06.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/homkwan-07.webp"><img src="works/homkwan-07.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-08.webp"><img src="works/homkwan-08.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-09.webp"><img src="works/homkwan-09.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/homkwan-10.webp"><img src="works/homkwan-10.webp" width="100%"/></a></td></tr></table>
 
+### <code>[06]</code> IN PROGRESS
+- **Tourist Service Point — Bang Krachao** — Rest stop &amp; info point at Bang Nam Phueng floating market. <sub><code>SketchUp · D5 · Canva</code></sub>
+- **Project Summon RPG** — Anime summon RPG built in Roblox Studio (Luau). <sub><code>Roblox Studio</code></sub>
+
 <p align="center"><sub><code>● ● ● &nbsp;END OF TRANSMISSION&nbsp; ● ● ●</code></sub></p>
