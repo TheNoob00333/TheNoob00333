@@ -332,11 +332,38 @@ def readme():
             '\n\n<p align="center"><sub><code>● ● ● &nbsp;END OF TRANSMISSION&nbsp; ● ● ●</code></sub></p>\n')
 
 
+def watermark():
+    """Stamp P["watermark"] on each image in works/ and process/ once; assets/stamped.txt remembers stamped files."""
+    from PIL import Image, ImageDraw, ImageFont
+    import hashlib
+    mark, log = P.get("watermark", ""), ROOT / "assets" / "stamped.txt"
+    done = set(log.read_text().split()) if log.exists() else set()
+    for f in sorted([*(ROOT / "works").glob("*"), *(ROOT / "process").glob("*")]):
+        if not mark or f.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp"):
+            continue
+        if hashlib.sha1(f.read_bytes()).hexdigest() in done:
+            continue
+        im = Image.open(f).convert("RGB")
+        s = max(14, im.width // 45)
+        try:
+            font = ImageFont.truetype("DejaVuSans-Bold.ttf", s)
+        except OSError:
+            font = ImageFont.load_default(size=s)
+        dr = ImageDraw.Draw(im, "RGBA")
+        l, t, r, b = dr.textbbox((0, 0), mark, font=font)
+        x, y = im.width - (r - l) - s, im.height - (b - t) - s - t
+        dr.text((x + 2, y + 2), mark, font=font, fill=(0, 0, 0, 150))
+        dr.text((x, y), mark, font=font, fill=(255, 255, 255, 190))
+        im.save(f, quality=90)
+        done.add(hashlib.sha1(f.read_bytes()).hexdigest())
+    log.write_text("\n".join(sorted(done)) + "\n")
+
 if __name__ == "__main__":
     a = ROOT / "assets"
     a.mkdir(exist_ok=True)
     (ROOT / "logos").mkdir(exist_ok=True)
     (ROOT / "works").mkdir(exist_ok=True)
+    watermark()  # before slideshows/README so they use stamped images
     (a / "banner.svg").write_text(banner(), encoding="utf-8")
     (a / "stack.svg").write_text(stack(), encoding="utf-8")
     (a / "stats.svg").write_text(stats(), encoding="utf-8")
