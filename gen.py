@@ -126,12 +126,21 @@ def fetch(url):
     return None
 
 
+# built-in camera icon (no brand logo for photography)
+CAMERA = "data:image/svg+xml;base64," + base64.b64encode(
+    b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linejoin="round">'
+    b'<path d="M8 7l1.4-2.6h5.2L16 7"/><rect x="2.5" y="7" width="19" height="13" rx="3"/><circle cx="12" cy="13.5" r="4"/>'
+    b'<circle cx="12" cy="13.5" r="1.6" fill="#2F6BFF" stroke="none"/><circle cx="18" cy="10" r=".9" fill="#F2F2F2" stroke="none"/></svg>').decode()
+
+
 def logo(tool):
     """logos/<tool>.* (your upload) > official icon > simple-icons > None (monogram)."""
     for f in sorted((ROOT / "logos").glob("*")):
         if f.suffix.lower() in MIME and key(f.stem) == key(tool):
             return data_uri(f)
     k = key(tool)
+    if k in ("photography", "camera"):
+        return CAMERA
     return (LOGOS.get(k) and fetch(LOGOS[k])) or fetch(f"https://cdn.simpleicons.org/{k}/F2F2F2")
 
 
@@ -250,7 +259,8 @@ def readme():
     for k, fs in groups.items():
         cover = [covers[k]] if k in covers and covers[k].exists() else []
         (ROOT / "assets" / f"slides-{k}.svg").write_text(slideshow(k, cover + fs), encoding="utf-8")
-    gallery = "\n\n".join(f"#### {esc(names.get(k, k))}\n" + f'<img src="assets/slides-{k}.svg" width="100%" alt="{esc(names.get(k, k))} slideshow"/>\n\n' + grid_table(
+    gallery = "\n\n".join(f"#### {esc(names.get(k, k))}\n" + f'<img src="assets/slides-{k}.svg" width="100%" alt="{esc(names.get(k, k))} slideshow"/>' for k in groups)
+    allimages = "\n\n".join(f"#### {esc(names.get(k, k))}\n" + grid_table(
         [f'<td width="33%"><a href="{quote("works/" + f.name)}"><img src="{quote("works/" + f.name)}" width="100%"/></a></td>' for f in fs], 3)
         for k, fs in groups.items())
 
@@ -261,6 +271,7 @@ def readme():
         "stack": f'### <code>[#]</code> TOOLKIT\n<img src="assets/stack.svg" width="100%" alt="{esc(tools)}"/>',
         "works": "### <code>[#]</code> SELECTED WORKS\n" + grid_table(works, 2) if works else "",
         "gallery": "### <code>[#]</code> MORE FROM EACH PROJECT\n" + gallery if gallery else "",
+        "allimages": "### <code>[#]</code> ALL IMAGES\n" + allimages if allimages else "",
         "links": "### <code>[#]</code> LINKS\n<p>\n" + ("\n".join(links) or "<sub><code>LINKS LOADING…</code></sub>") + "\n</p>",
     }
     body, n = [], 0
