@@ -7,8 +7,6 @@
 
 <img src="assets/stats.svg" width="100%" alt="stats"/>
 
-<img src="assets/ticker.svg" width="100%" alt="NOW DESIGNING: TOURIST SERVICE POINT - BANG KRACHAO + BUILDING GATO: A DESKTOP CAT THAT TALKS + RENDERS IN D5 / ENSCAPE / V-RAY / CORONA + OPEN FOR INTERNSHIP"/>
-
 ~~~text
 > whoami
   Interior design student at KMUTNB who thinks in plans, sections and light.
