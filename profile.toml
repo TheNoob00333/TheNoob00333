@@ -19,7 +19,7 @@ banner_image = ""                     # อยากใช้รูปแบน�
 chips    = ["INTERIOR DESIGNER", "3D VISUALIZER", "PART-TIME CODER"]
 
 # ลำดับหัวข้อ (ลบชื่อออก = ซ่อน, สลับลำดับได้)
-sections = ["scan", "about", "stack", "gallery", "works", "process", "allimages", "inprogress", "links"]
+sections = ["gato", "scan", "about", "stack", "gallery", "works", "process", "allimages", "inprogress", "links"]
 
 
 about = [
@@ -193,3 +193,14 @@ image   = ""                          # เว้นว่าง = ใช้ร�
 "D5 Render"  = 90
 "Enscape"    = 80
 "Photoshop"  = 70
+
+# ─────────────────────────────────────────────
+# GATO  (แมวพิกเซลขยับได้ใต้แถบสถิติ  กดแล้วไปที่ repo Gato)
+# idle = รูปท่ายืน  talk = รูปท่าร้อง  (PNG พื้นใส  อยู่ในโฟลเดอร์ assets)
+# say = คำในกรอบคำพูด (A-Z 0-9)   caption = ข้อความใต้ตัว
+# ─────────────────────────────────────────────
+[gato]
+idle    = "assets/gato-idle.png"
+talk    = "assets/gato-talk.png"
+say     = "MEOW"
+caption = "GATO // DESKTOP CAT"
