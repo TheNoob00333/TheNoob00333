@@ -293,6 +293,15 @@ def readme():
     allimages = "\n\n".join(f"#### {esc(names.get(k, k))}\n" + grid_table(
         [f'<td width="33%"><a href="{quote("works/" + f.name)}"><img src="{quote("works/" + f.name)}" width="100%"/></a></td>' for f in fs], 3)
         for k, fs in groups.items())
+    proc = [f for f in sorted((ROOT / "process").glob("*")) if f.suffix.lower() in IMG]
+    pg = {}
+    for f in proc:
+        pg.setdefault(re.sub(r"-\d+$", "", f.stem), []).append(f)
+    pcap = P.get("process_captions", {})
+    process = "\n\n".join(f"#### {esc(names.get(k, k))}\n" + grid_table(
+        [f'<td width="50%" valign="top"><a href="{quote("process/" + f.name)}"><img src="{quote("process/" + f.name)}" width="100%"/></a>'
+         f'<br/><sub>{esc(pcap.get(f.stem, ""))}</sub></td>' for f in fs], 2)
+        for k, fs in pg.items())
 
     about = "\n".join(f"  {l}" for l in P.get("about", []))
     tools = ", ".join(t for g in P["stack"].values() for t in g)
@@ -302,6 +311,7 @@ def readme():
         "works": "### <code>[#]</code> SELECTED WORKS\n" + grid_table(works, 2) if works else "",
         "gallery": "### <code>[#]</code> MORE FROM EACH PROJECT\n" + gallery if gallery else "",
         "allimages": "### <code>[#]</code> ALL IMAGES\n" + allimages if allimages else "",
+        "process": "### <code>[#]</code> DESIGN PROCESS\n" + process if process else "",
         "inprogress": "### <code>[#]</code> IN PROGRESS\n" + "\n".join(
             f"- **{esc(w['title'])}** — {esc(w.get('desc', ''))} <sub><code>{esc(w.get('tools', ''))}</code></sub>" for w in todo) if todo else "",
         "links": "### <code>[#]</code> LINKS\n<p>\n" + ("\n".join(links) or "<sub><code>LINKS LOADING…</code></sub>") + "\n</p>",
