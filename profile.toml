@@ -2,7 +2,28 @@
 #  วิธีแก้โปรไฟล์ (ทุกอย่างอยู่ที่ไฟล์นี้ + 2 โฟลเดอร์)
 #  1) แก้ข้อความ  : กด ✏️ ไฟล์นี้ → แก้ → Commit (รอ ~1 นาที)
 #  2) เพิ่มรูปผลงาน : Add file → Upload files ลงโฟลเดอร์ works/
-#                    รูปไหนไม่ได้ผูกกับ [[works]] จะขึ้นใน GALLERY เอง
+#                    รูปไหนไม่ได้ผูกกับ [[works]]
+title = "บรรจบ { I I ) { — Poshtel"
+desc  = "Poshtel (posh hostel) that brings travellers together: sculpture lobby, scale-pattern dining, shared rooms, graffiti garden."
+tools = "SketchUp · D5 Render · Photoshop"
+image = "works/banjob-01.webp"
+link  = ""
+
+[[works]]
+title = "ฮอมขวัญ — Hom Kwan"
+desc  = "Lakeside restaurant in a Northern-Thai spirit: woven timber ceilings, lattice screens, a sunken bar and a floor-seating pavilion."
+tools = "SketchUp · D5 Render · Photoshop"
+image = "works/homkwan-11.webp"
+link  = ""
+
+[[works]]
+title = "Bedroom Series — 3ds Max"
+desc  = "Two master bedroom moods: dark slatted mirror wall vs warm textured plaster."
+tools = "3ds Max · Corona · Photoshop"
+image = "works/3dsmax-01.webp"
+link  = ""
+
+[[works]] จะขึ้นใน GALLERY เอง
 #  3) เปลี่ยนโลโก้  : อัปโหลดรูปลง logos/ ตั้งชื่อตามโปรแกรม
 #                    เช่น logos/V-Ray.png , logos/D5 Render.svg
 #  ไม่ต้องแตะไฟล์อื่น ระบบสร้างหน้าใหม่ให้อัตโนมัติ
