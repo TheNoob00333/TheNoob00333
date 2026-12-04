@@ -51,19 +51,19 @@ email     = ""   # you@mail.com
 
 [stack."MODEL / DRAW"]
 "SketchUp"       = 9
-"AutoCAD"        = 8
-"3ds Max"        = 7
+"AutoCAD"        = 9
+"3ds Max"        = 6
 
 [stack."RENDER"]
-"V-Ray"          = 8
+"V-Ray"          = 7
 "Corona"         = 7
 "Enscape"        = 8
-"D5 Render"      = 8
+"D5 Render"      = 9
 
 [stack."GRAPHIC / OFFICE"]
-"Photoshop"      = 8
-"Illustrator"    = 7
-"Canva"          = 9
+"Photoshop"      = 7
+"Illustrator"    = 6
+"Canva"          = 10
 "MS Office"      = 9
 
 [stack."CODE / SIDE"]
