@@ -19,7 +19,7 @@ banner_image = ""                     # อยากใช้รูปแบน�
 chips    = ["INTERIOR DESIGNER", "3D VISUALIZER", "PART-TIME CODER"]
 
 # ลำดับหัวข้อ (ลบชื่อออก = ซ่อน, สลับลำดับได้)
-sections = ["about", "stack", "works", "process", "gallery", "allimages", "inprogress", "links"]
+sections = ["scan", "about", "stack", "works", "process", "gallery", "allimages", "inprogress", "links"]
 
 
 about = [
@@ -164,3 +164,32 @@ link  = ""
 "banjob-05" = "Elevation A"
 "banjob-06" = "Section A"
 "banjob-07" = "A1 presentation board"
+
+# ─────────────────────────────────────────────
+# PROFILE SCAN  (การ์ด terminal ใต้แถบสถิติ)
+# แก้ข้อความ / เพิ่ม / ลบบรรทัดได้อิสระ  ลำดับในนี้ = ลำดับที่ขึ้นบนการ์ด
+# ใส่ {projects} {renders} {tools} = นับให้อัตโนมัติ
+# ─────────────────────────────────────────────
+[scan]
+command = "./profile-scan --live"     # ข้อความบนแถบหัวหน้าต่าง
+image   = ""                          # เว้นว่าง = ใช้รูปโปรไฟล์ GitHub  หรือใส่ไฟล์ใน repo เช่น "logos/me.png"
+
+[scan.rows]
+"Subject"    = "The Noob"
+"Handle"     = "@TheNoob00333"
+"Role"       = "Interior Designer / 3D Visualizer"
+"Base"       = "KMUTNB · Thailand"
+"Status"     = "Open for internship"
+"Projects"   = "{projects}"
+"Renders"    = "{renders}"
+"Tools"      = "{tools}"
+"Side quest" = "Roblox · Python · Gato"
+"Contact"    = "instagram.com/tnb_gato331"
+
+# แถบสถิติการใช้งาน: "ชื่อ" = เปอร์เซ็นต์ 0-100  (ตอนนี้ตั้งตามคะแนนใน [stack] x10 แก้เป็นของจริงได้)
+[scan.usage]
+"SketchUp"   = 90
+"AutoCAD"    = 90
+"D5 Render"  = 90
+"Enscape"    = 80
+"Photoshop"  = 70
