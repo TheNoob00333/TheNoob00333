@@ -9,7 +9,7 @@
 
 ~~~text
 > whoami
-  Interior design student who thinks in plans, sections and light.
+  Interior design student at KMUTNB who thinks in plans, sections and light.
   SketchUp / AutoCAD for drafting, 3ds Max + V-Ray / Corona for stills,
   D5 & Enscape for real-time walkthroughs, Ps / Ai for boards.
   Side quest: building Roblox games and small Python tools.
@@ -22,9 +22,13 @@
 <img src="assets/stack.svg" width="100%" alt="SketchUp, AutoCAD, 3ds Max, V-Ray, Corona, Enscape, D5 Render, Photoshop, Illustrator, Canva, MS Office, Photography, Lightroom, Roblox Studio, Python, HTML, C#, C++"/>
 
 ### <code>[02]</code> SELECTED WORKS
-<table><tr><td width="50%" valign="top"><img src="works/banjob-01.webp" width="100%"/><br/><b>บรรจบ { I I ) { — Poshtel</b><br/><sub>Poshtel (posh hostel) that brings travellers together: sculpture lobby, scale-pattern dining, shared rooms, graffiti garden.</sub><br/><sub><code>SketchUp · D5 Render · Photoshop</code></sub></td><td width="50%" valign="top"><img src="works/homkwan-11.webp" width="100%"/><br/><b>ฮอมขวัญ — Hom Kwan</b><br/><sub>Lakeside restaurant in a Northern-Thai spirit: woven timber ceilings, lattice screens, a sunken bar and a floor-seating pavilion.</sub><br/><sub><code>SketchUp · D5 Render · Photoshop</code></sub></td></tr><tr><td width="50%" valign="top"><img src="works/3dsmax-01.webp" width="100%"/><br/><b>Bedroom Series — 3ds Max</b><br/><sub>Two master bedroom moods: dark slatted mirror wall vs warm textured plaster.</sub><br/><sub><code>3ds Max · Corona · Photoshop</code></sub></td></tr></table>
+<table><tr><td width="50%" valign="top"><img src="works/banjob-01.webp" width="100%"/><br/><b>บรรจบ { I I ) { — Poshtel</b><br/><sub>Poshtel in Songkhla Old Town where locals, street artists and travellers meet: reception gallery, dining, shared rooms, spa and an art garden.</sub><br/><sub><code>SketchUp · D5 Render · Photoshop</code></sub></td><td width="50%" valign="top"><img src="works/homkwan-11.webp" width="100%"/><br/><b>ฮอมขวัญ — Hom Kwan</b><br/><sub>Lakeside restaurant in a Northern-Thai spirit: woven timber ceilings, lattice screens, a sunken bar and a floor-seating pavilion.</sub><br/><sub><code>SketchUp · D5 Render · Photoshop</code></sub></td></tr><tr><td width="50%" valign="top"><img src="works/3dsmax-01.webp" width="100%"/><br/><b>Bedroom Series — 3ds Max</b><br/><sub>Two master bedroom moods: dark slatted mirror wall vs warm textured plaster.</sub><br/><sub><code>3ds Max · Corona · Photoshop</code></sub></td></tr></table>
 
-### <code>[03]</code> MORE FROM EACH PROJECT
+### <code>[03]</code> DESIGN PROCESS
+#### บรรจบ { I I ) { — Poshtel
+<table><tr><td width="50%" valign="top"><a href="process/banjob-01.webp"><img src="process/banjob-01.webp" width="100%"/></a><br/><sub>Location — Songkhla Old Town</sub></td><td width="50%" valign="top"><a href="process/banjob-02.webp"><img src="process/banjob-02.webp" width="100%"/></a><br/><sub>Concept — Intersection: ท้องถิ่น × พหุนิยม = บรรจบ</sub></td></tr><tr><td width="50%" valign="top"><a href="process/banjob-03.webp"><img src="process/banjob-03.webp" width="100%"/></a><br/><sub>Furniture layout plan — Floor 1</sub></td><td width="50%" valign="top"><a href="process/banjob-04.webp"><img src="process/banjob-04.webp" width="100%"/></a><br/><sub>Furniture layout plan — Floor 2</sub></td></tr><tr><td width="50%" valign="top"><a href="process/banjob-05.webp"><img src="process/banjob-05.webp" width="100%"/></a><br/><sub>Elevation A</sub></td><td width="50%" valign="top"><a href="process/banjob-06.webp"><img src="process/banjob-06.webp" width="100%"/></a><br/><sub>Section A</sub></td></tr><tr><td width="50%" valign="top"><a href="process/banjob-07.webp"><img src="process/banjob-07.webp" width="100%"/></a><br/><sub>A1 presentation board</sub></td></tr></table>
+
+### <code>[04]</code> MORE FROM EACH PROJECT
 #### Bedroom Series — 3ds Max
 <img src="assets/slides-3dsmax.svg" width="100%" alt="Bedroom Series — 3ds Max slideshow"/>
 
@@ -34,12 +38,12 @@
 #### ฮอมขวัญ — Hom Kwan
 <img src="assets/slides-homkwan.svg" width="100%" alt="ฮอมขวัญ — Hom Kwan slideshow"/>
 
-### <code>[04]</code> LINKS
+### <code>[05]</code> LINKS
 <p>
 <a href="https://www.instagram.com/tnb_gato331"><img src="https://img.shields.io/badge/Instagram-000000?style=for-the-badge&logo=instagram&logoColor=2F6BFF" alt="Instagram"/></a>
 </p>
 
-### <code>[05]</code> ALL IMAGES
+### <code>[06]</code> ALL IMAGES
 #### Bedroom Series — 3ds Max
 <table><tr><td width="33%"><a href="works/3dsmax-02.webp"><img src="works/3dsmax-02.webp" width="100%"/></a></td></tr></table>
 
@@ -49,7 +53,7 @@
 #### ฮอมขวัญ — Hom Kwan
 <table><tr><td width="33%"><a href="works/homkwan-01.webp"><img src="works/homkwan-01.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-02.webp"><img src="works/homkwan-02.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-03.webp"><img src="works/homkwan-03.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/homkwan-04.webp"><img src="works/homkwan-04.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-05.webp"><img src="works/homkwan-05.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-06.webp"><img src="works/homkwan-06.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/homkwan-07.webp"><img src="works/homkwan-07.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-08.webp"><img src="works/homkwan-08.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-09.webp"><img src="works/homkwan-09.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/homkwan-10.webp"><img src="works/homkwan-10.webp" width="100%"/></a></td></tr></table>
 
-### <code>[06]</code> IN PROGRESS
+### <code>[07]</code> IN PROGRESS
 - **Tourist Service Point — Bang Krachao** — Rest stop &amp; info point at Bang Nam Phueng floating market. <sub><code>SketchUp · D5 · Canva</code></sub>
 - **Project Summon RPG** — Anime summon RPG built in Roblox Studio (Luau). <sub><code>Roblox Studio</code></sub>
 
