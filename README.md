@@ -36,7 +36,7 @@
 
 ### <code>[04]</code> LINKS
 <p>
-<sub><code>LINKS LOADING…</code></sub>
+<a href="https://www.instagram.com/tnb_gato331"><img src="https://img.shields.io/badge/Instagram-000000?style=for-the-badge&logo=instagram&logoColor=2F6BFF" alt="Instagram"/></a>
 </p>
 
 ### <code>[05]</code> ALL IMAGES
