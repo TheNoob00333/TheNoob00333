@@ -7,6 +7,8 @@
 
 <img src="assets/stats.svg" width="100%" alt="stats"/>
 
+<img src="assets/scan.svg" width="100%" alt="Profile scan: THE NOOB"/>
+
 ~~~text
 > whoami
   Interior design student at KMUTNB who thinks in plans, sections and light.
