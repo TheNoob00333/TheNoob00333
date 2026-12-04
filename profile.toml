@@ -20,6 +20,8 @@ chips    = ["INTERIOR DESIGNER", "3D VISUALIZER", "PART-TIME CODER"]
 
 # ลำดับหัวข้อ (ลบชื่อออก = ซ่อน, สลับลำดับได้)
 sections = ["gato", "scan", "about", "stack", "gallery", "works", "process", "allimages", "inprogress", "links"]
+# หัวข้อที่พับเก็บไว้ (กดชื่อหัวข้อเพื่อกางดู)  ลบชื่อออก = เปิดโชว์ตลอด
+collapse = ["stack", "works", "process", "allimages", "inprogress"]
 
 
 about = [
