@@ -306,6 +306,7 @@ def readme():
     about = "\n".join(f"  {l}" for l in P.get("about", []))
     tools = ", ".join(t for g in P["stack"].values() for t in g)
     blocks = {
+        "scan": '<img src="assets/scan.svg" width="100%" alt="Profile scan: ' + esc(P["name"]) + '"/>' if P.get("scan") else "",
         "about": f"{FENCE}text\n> whoami\n{about}\n\n> status\n  {P['status']}  ·  {P['location']}\n{FENCE}",
         "stack": f'### <code>[#]</code> TOOLKIT\n<img src="assets/stack.svg" width="100%" alt="{esc(tools)}"/>',
         "works": "### <code>[#]</code> SELECTED WORKS\n" + grid_table(works, 2) if works else "",
@@ -330,6 +331,82 @@ def readme():
             f'<p align="center"><img src="{esc(banner_src)}" width="100%" alt="{esc(P["name"])}"/></p>\n\n'
             f'<p align="center">\n{chips}\n</p>\n\n<img src="assets/stats.svg" width="100%" alt="stats"/>\n\n' + "\n\n".join(body) +
             '\n\n<p align="center"><sub><code>● ● ● &nbsp;END OF TRANSMISSION&nbsp; ● ● ●</code></sub></p>\n')
+
+
+def scan():
+    """Animated 'profile scan' terminal card: halftone avatar + typed status rows + usage bars, all from [scan] in profile.toml."""
+    from PIL import Image, ImageOps, ImageDraw
+    import io
+    S = P.get("scan", {})
+    W = 1200
+    auto = {"projects": sum(1 for w in P.get("works", []) if w.get("image")),
+            "renders": sum(1 for f in (ROOT / "works").glob("*") if f.suffix.lower() in IMG),
+            "tools": sum(len(g) for g in P["stack"].values())}
+    rows = [(k, str(v).format(**auto)) for k, v in S.get("rows", {}).items()]
+    usage = list(S.get("usage", {}).items())
+    # left: halftone portrait from scan.image (repo file) or the GitHub avatar
+    src = S.get("image", "")
+    try:
+        raw = (ROOT / src).read_bytes() if src else urllib.request.urlopen(
+            urllib.request.Request(f"https://github.com/{S.get('github', 'TheNoob00333')}.png?size=200",
+                                   headers={"User-Agent": "profile-gen"}), timeout=15).read()
+        rgba = Image.open(io.BytesIO(raw)).convert("RGBA")
+        bg = Image.new("RGBA", rgba.size, "white")
+        im = ImageOps.autocontrast(ImageOps.fit(Image.alpha_composite(bg, rgba).convert("L"), (46, 46)))  # transparent -> white
+        mask = Image.new("L", (46, 46), 0)
+        ImageDraw.Draw(mask).ellipse((0, 0, 45, 45), fill=255)
+    except Exception:
+        im = None  # offline / no avatar -> dot grid only
+    px, x0, y0 = 9, 64, 108
+    dots_ = []
+    for j in range(46):
+        for i in range(46):
+            cx, cy = x0 + i * px, y0 + j * px
+            v = 0 if im is None or not mask.getpixel((i, j)) else 1 - im.getpixel((i, j)) / 255  # dark ink = lit
+            if v < 0.12:
+                dots_.append(f'<circle cx="{cx}" cy="{cy}" r="1.1" fill="{OFF}"/>')
+            else:
+                dots_.append(f'<circle cx="{cx}" cy="{cy}" r="{1.2 + v * 2.8:.1f}" fill="{WHITE if v > 0.55 else BLUE}"/>')
+    ph = 46 * px
+    beam = (f'<rect x="{x0-10}" y="{y0-10}" width="{ph+10}" height="36" fill="url(#bm)">'
+            f'<animate attributeName="y" values="{y0-40};{y0+ph-10};{y0-40}" dur="4s" repeatCount="indefinite"/></rect>')
+    # right: rows typed in one by one, then usage meters filling
+    rx, out, t = 600, [], 0.4
+    for k, (key_, val) in enumerate(rows):
+        y = 122 + k * 30
+        out.append(f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{t:.2f}s" dur="0.15s" fill="freeze"/>'
+                   f'<text x="{rx}" y="{y}" fill="{GREY}" font-size="13" letter-spacing="1.5" {MONO}>{esc(key_.upper())}</text>'
+                   f'<text x="{rx+170}" y="{y}" fill="{WHITE}" font-size="13" {MONO}>{esc(val)}</text></g>')
+        t += 0.22
+    yb = 122 + len(rows) * 30 + 18
+    if usage:
+        out.append(f'<text x="{rx}" y="{yb}" fill="{BLUE}" font-size="12" letter-spacing="2" {MONO}>USAGE.LOG</text>')
+    for k, (name, pct) in enumerate(usage):
+        y, pct = yb + 26 + k * 26, max(0, min(100, int(pct)))
+        bw = 300 * pct / 100
+        out.append(f'<text x="{rx}" y="{y}" fill="{GREY}" font-size="12" {MONO}>{esc(name)}</text>'
+                   f'<rect x="{rx+170}" y="{y-10}" width="300" height="10" rx="5" fill="{OFF}"/>'
+                   f'<rect x="{rx+170}" y="{y-10}" width="0" height="10" rx="5" fill="{BLUE}">'
+                   f'<animate attributeName="width" from="0" to="{bw:.0f}" begin="{t:.2f}s" dur="0.9s" fill="freeze"/></rect>'
+                   f'<text x="{rx+484}" y="{y}" fill="{WHITE}" font-size="12" {MONO}>{pct}%</text>')
+        t += 0.15
+    H = max(560, yb + 26 + len(usage) * 26 + 40)
+    cmd = esc(S.get("command", "./profile-scan --live"))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
+            f'<defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/>'
+            f'<stop offset=".5" stop-color="{BLUE}" stop-opacity=".45"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></linearGradient></defs>'
+            f'<rect width="{W}" height="{H}" rx="24" fill="#000"/><rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="24" fill="none" stroke="#1C2A4D"/>'
+            + "".join(f'<circle cx="{34+i*20}" cy="30" r="5" fill="{c}"/>' for i, c in enumerate([BLUE, GREY, OFF])) +
+            f'<text x="{W/2}" y="35" fill="{GREY}" font-size="13" text-anchor="middle" {MONO}>{esc(P["name"].lower().replace(" ", "-"))}@kmutnb:~$ {cmd}</text>'
+            f'<rect x="0" y="56" width="{W}" height="1" fill="#1C2A4D"/>'
+            f'<rect x="40" y="76" width="520" height="{H-116}" rx="16" fill="none" stroke="#1C2A4D"/>'
+            f'<text x="60" y="96" fill="{BLUE}" font-size="12" letter-spacing="2" {MONO}>VISUAL.MAP</text>'
+            f'<rect x="580" y="76" width="580" height="{H-116}" rx="16" fill="none" stroke="#1C2A4D"/>'
+            f'<text x="600" y="96" fill="{BLUE}" font-size="12" letter-spacing="2" {MONO}>STATUS.LOG</text>'
+            f'<text x="1140" y="96" fill="{GREY}" font-size="12" text-anchor="end" {MONO}>● LIVE<animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite"/></text>'
+            f'<g>{"".join(dots_)}</g><g clip-path="none">{beam}</g>{"".join(out)}'
+            f'<text x="40" y="{H-14}" fill="{GREY}" font-size="11" letter-spacing="2" {MONO}>&gt; SCAN COMPLETE · {len(rows)} FIELDS'
+            f'<tspan fill="{BLUE}"> ▮<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></tspan></text></svg>')
 
 
 def watermark():
@@ -385,6 +462,7 @@ if __name__ == "__main__":
     (a / "banner.svg").write_text(banner(), encoding="utf-8")
     (a / "stack.svg").write_text(stack(), encoding="utf-8")
     (a / "stats.svg").write_text(stats(), encoding="utf-8")
+    (a / "scan.svg").write_text(scan(), encoding="utf-8")
     (a / "no-signal.svg").write_text(no_signal(), encoding="utf-8")
     (ROOT / "README.md").write_text(readme(), encoding="utf-8")
     assert key("C++") == "cplusplus" and monogram("V-Ray") == "VR"
