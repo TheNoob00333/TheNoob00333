@@ -19,10 +19,8 @@ banner_image = ""                     # อยากใช้รูปแบน�
 chips    = ["INTERIOR DESIGNER", "3D VISUALIZER", "PART-TIME CODER"]
 
 # ลำดับหัวข้อ (ลบชื่อออก = ซ่อน, สลับลำดับได้)
-sections = ["ticker", "about", "stack", "works", "process", "gallery", "allimages", "inprogress", "links"]
+sections = ["plan", "about", "stack", "works", "process", "gallery", "allimages", "inprogress", "links"]
 
-# ป้ายไฟวิ่ง LED ใต้แถบสถิติ (ใช้ได้แค่ A-Z 0-9 และ . - _ / : ! + #  ภาษาไทยจะไม่แสดง)  ลบทั้งบรรทัด = ปิด
-ticker = ["NOW DESIGNING: TOURIST SERVICE POINT - BANG KRACHAO", "BUILDING GATO: A DESKTOP CAT THAT TALKS", "RENDERS IN D5 / ENSCAPE / V-RAY / CORONA", "OPEN FOR INTERNSHIP"]
 
 about = [
   "Interior design student at KMUTNB who thinks in plans, sections and light.",
