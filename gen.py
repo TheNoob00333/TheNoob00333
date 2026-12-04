@@ -333,28 +333,46 @@ def readme():
 
 
 def watermark():
-    """Stamp P["watermark"] on each image in works/ and process/ once; assets/stamped.txt remembers stamped files."""
-    from PIL import Image, ImageDraw, ImageFont
+    """Stamp P["watermark"] as a dot-matrix pill (Nothing style) on each image in works/ and process/ once;
+    assets/stamped.txt remembers stamped files so a rebuild never stamps twice."""
+    from PIL import Image, ImageDraw
     import hashlib
-    mark, log = P.get("watermark", ""), ROOT / "assets" / "stamped.txt"
+    mark, log = P.get("watermark", "").upper(), ROOT / "assets" / "stamped.txt"
     done = set(log.read_text().split()) if log.exists() else set()
+    G = dict(F, **{"@": "01110100011011110101101111000001111"})
+    acc = tuple(int(BLUE[i:i + 2], 16) for i in (1, 3, 5))
     for f in sorted([*(ROOT / "works").glob("*"), *(ROOT / "process").glob("*")]):
         if not mark or f.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp"):
             continue
         if hashlib.sha1(f.read_bytes()).hexdigest() in done:
             continue
-        im = Image.open(f).convert("RGB")
-        s = max(14, im.width // 45)
-        try:
-            font = ImageFont.truetype("DejaVuSans-Bold.ttf", s)
-        except OSError:
-            font = ImageFont.load_default(size=s)
-        dr = ImageDraw.Draw(im, "RGBA")
-        l, t, r, b = dr.textbbox((0, 0), mark, font=font)
-        x, y = im.width - (r - l) - s, im.height - (b - t) - s - t
-        dr.text((x + 2, y + 2), mark, font=font, fill=(0, 0, 0, 150))
-        dr.text((x, y), mark, font=font, fill=(255, 255, 255, 190))
-        im.save(f, quality=90)
+        im = Image.open(f).convert("RGBA")
+        S = 4  # draw 4x then shrink = smooth dots
+        p = max(3.0, im.width / 300) * S  # dot pitch
+        r, pad = p * 0.40, p * 2.0
+        chars = [c for c in mark if c in G]
+        tw, th = (6 * len(chars) - 1) * p, 7 * p
+        w, h = pad * 2 + p * 4 + tw, pad * 2 + th
+        rgb, a = Image.new("RGB", (int(w), int(h))), Image.new("L", (int(w), int(h)), 0)  # colour + opacity drawn apart
+        dc, da = ImageDraw.Draw(rgb), ImageDraw.Draw(a)
+        for dd, fill, edge in ((dc, (6, 8, 14), acc), (da, 165, 210)):
+            dd.rounded_rectangle((0, 0, w - 1, h - 1), radius=h / 2, fill=fill, outline=edge, width=int(S))
+        cy, cx = h / 2, pad + p * 0.6  # blue REC dot
+        dc.ellipse((cx - p * 0.9, cy - p * 0.9, cx + p * 0.9, cy + p * 0.9), fill=acc)
+        da.ellipse((cx - p * 0.9, cy - p * 0.9, cx + p * 0.9, cy + p * 0.9), fill=255)
+        x0 = pad + p * 4
+        for k, ch in enumerate(chars):
+            for i, b in enumerate(G[ch]):
+                x, y = x0 + (k * 6 + i % 5) * p + p / 2, pad + (i // 5) * p + p / 2
+                box = (x - r, y - r, x + r, y + r)
+                dc.ellipse(box, fill=(242, 242, 242) if b == "1" else (28, 32, 44))
+                da.ellipse(box, fill=240 if b == "1" else 165)
+        lay = rgb.convert("RGBA")
+        lay.putalpha(a)
+        lay = lay.resize((int(w / S), int(h / S)), Image.LANCZOS)
+        m = int(p / S * 6)
+        im.alpha_composite(lay, (im.width - lay.width - m, im.height - lay.height - m))
+        im.convert("RGB").save(f, quality=90)
         done.add(hashlib.sha1(f.read_bytes()).hexdigest())
     log.write_text("\n".join(sorted(done)) + "\n")
 
