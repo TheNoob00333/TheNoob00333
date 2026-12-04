@@ -1,7 +1,7 @@
 name: build-profile
 on:
   push:
-    paths: [profile.toml, gen.py, .github/workflows/build.yml]
+    paths: [profile.toml, gen.py, "works/**", "logos/**", .github/workflows/build.yml]
   workflow_dispatch:
 permissions:
   contents: write
