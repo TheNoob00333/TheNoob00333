@@ -14,6 +14,7 @@ tagline  = "SPACE / LIGHT / MATERIAL" # ข้อความมุมล่า�
 location = "THAILAND"
 status   = "OPEN FOR INTERNSHIP"
 accent   = "#2F6BFF"                  # สีธีม (โค้ดสี HEX)
+watermark = "@TheNoob00333"   # ลายน้ำมุมขวาล่างทุกรูปใน works/ และ process/ (ใส่ "" = ปิด)
 banner_image = ""                     # อยากใช้รูปแบนเนอร์เอง ใส่ เช่น "works/banner.png"
 chips    = ["INTERIOR DESIGNER", "3D VISUALIZER", "PART-TIME CODER"]
 
