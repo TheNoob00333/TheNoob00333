@@ -205,7 +205,7 @@ def stats():
             f'<rect width="{W}" height="{H}" rx="24" fill="#000"/>{corners(12, 12, W-12, H-12, 14)}{"".join(out)}</svg>')
 
 
-def slideshow(key, files):
+def slideshow(key, files, title=""):
     from PIL import Image
     import io
     W, H, T, n = 1200, 675, 3.5, len(files)
@@ -228,6 +228,8 @@ def slideshow(key, files):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
             f'<rect width="{W}" height="{H}" fill="#000"/>{"".join(slides)}'
             f'<rect x="40" y="{H-50}" width="{n*16+24}" height="32" rx="16" fill="#000" opacity=".55"/>{dots_}'
+            + (f'<rect x="{W - 40 - len(title) * 19 - 48}" y="40" width="{len(title) * 19 + 48}" height="52" rx="26" fill="#000" opacity=".6"/>'
+            f'<text x="{W - 64}" y="75" fill="{WHITE}" font-size="26" text-anchor="end" {MONO}>{esc(title)}</text>' if title else "") +
             f'{corners(24, 24, W-24, H-24)}</svg>')
 
 
@@ -281,11 +283,10 @@ def readme():
     covers = {re.sub(r"-\d+$", "", pathlib.Path(w["image"]).stem): ROOT / w["image"] for w in P.get("works", []) if w.get("image")}
     for k, fs in groups.items():
         cover = [covers[k]] if k in covers and covers[k].exists() else []
-        (ROOT / "assets" / f"slides-{k}.svg").write_text(slideshow(k, cover + fs), encoding="utf-8")
-    cells = [f'<td width="50%" valign="top"><b>{esc(names.get(k, k))}</b><br/><img src="assets/slides-{k}.svg" width="100%" alt="{esc(names.get(k, k))}"/></td>' for k in groups]
-    for i, c in enumerate(["skills", "activity"]):
-        cells.insert(i * 2, f'<td width="50%" valign="top"><b>{c.upper()}</b><br/><img src="assets/{c}.svg" width="100%" alt="{c}"/></td>')
-    gallery = grid_table(cells, 2)
+        (ROOT / "assets" / f"slides-{k}.svg").write_text(slideshow(k, cover + fs, names.get(k, k)), encoding="utf-8")
+    left = "<br/>".join(f'<img src="assets/{c}.svg" width="100%" alt="{c}"/>' for c in ("skills", "activity"))
+    right = "<br/>".join(f'<img src="assets/slides-{k}.svg" width="100%" alt="{esc(names.get(k, k))}"/>' for k in groups)
+    gallery = f'<table><tr><td width="50%" valign="top">{left}</td><td width="50%" valign="top">{right}</td></tr></table>'
     allimages = "\n\n".join(f"#### {esc(names.get(k, k))}\n" + grid_table(
         [f'<td width="33%"><a href="{quote("works/" + f.name)}"><img src="{quote("works/" + f.name)}" width="100%"/></a></td>' for f in fs], 3)
         for k, fs in groups.items())
@@ -403,27 +404,33 @@ def scan():
 
 def skills():
     import math
-    W, H, cx, cy, R = 1200, 675, 600, 380, 190
+    W, H, cx, cy, R = 1200, 1350, 600, 560, 290
     cats = [(k, sum(v.values()) / max(1, len(v))) for k, v in P["stack"].items()]
     n = len(cats)
     pt = lambda i, r: (r * math.sin(2 * math.pi * i / n), -r * math.cos(2 * math.pi * i / n))
-    rings = "".join(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in (pt(i, R * s / 5) for i in range(n)))}" fill="none" stroke="#1C2A4D" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>' for s in range(1, 6))
+    rings = "".join(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in (pt(i, R * s / 5) for i in range(n)))}" fill="none" stroke="#1C2A4D" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"/>' for s in range(1, 6))
     axes = "".join(f'<line x1="0" y1="0" x2="{pt(i, R)[0]:.1f}" y2="{pt(i, R)[1]:.1f}" stroke="#1C2A4D"/>' for i in range(n))
     shape = " ".join(f"{x:.1f},{y:.1f}" for x, y in (pt(i, R * v / 10) for i, (_, v) in enumerate(cats)))
-    nodes = "".join(f'<circle cx="{pt(i, R * v / 10)[0]:.1f}" cy="{pt(i, R * v / 10)[1]:.1f}" r="5" fill="{WHITE}"/>' for i, (_, v) in enumerate(cats))
+    nodes = "".join(f'<circle cx="{pt(i, R * v / 10)[0]:.1f}" cy="{pt(i, R * v / 10)[1]:.1f}" r="7" fill="{WHITE}"/>' for i, (_, v) in enumerate(cats))
     labels = ""
     for i, (k, v) in enumerate(cats):
-        x, y = pt(i, R + 44)
+        x, y = pt(i, R + 50)
         a = "middle" if abs(x) < 20 else ("start" if x > 0 else "end")
-        labels += (f'<text x="{x:.1f}" y="{y:.1f}" fill="{GREY}" font-size="26" letter-spacing="2" text-anchor="{a}" {MONO}>{esc(k)}</text>'
-                   f'<text x="{x:.1f}" y="{y + 34:.1f}" fill="{WHITE}" font-size="28" text-anchor="{a}" {MONO}>{v:.1f}</text>')
-    title, _ = dots("SKILL MAP", 0, 0, 7, 2.6, WHITE)
+        labels += f'<text x="{x:.1f}" y="{y + 10:.1f}" fill="{GREY}" font-size="30" letter-spacing="2" text-anchor="{a}" {MONO}>{esc(k)}</text>'
+    bars, y = "", 1000
+    for i, (k, v) in enumerate(cats):
+        yy = y + i * 64
+        bars += (f'<text x="80" y="{yy}" fill="{GREY}" font-size="28" letter-spacing="2" {MONO}>{esc(k)}</text>'
+                 + "".join(f'<circle cx="{560 + d * 48}" cy="{yy - 10}" r="12" fill="{BLUE if d < round(v) else OFF}"/>' for d in range(10))
+                 + f'<text x="1120" y="{yy}" fill="{WHITE}" font-size="30" text-anchor="end" {MONO}>{v:.1f}</text>')
+    title, _ = dots("SKILL MAP", 0, 0, 9, 3.4, WHITE)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
-            f'<defs>{grid("sg", 16)}</defs><rect width="{W}" height="{H}" fill="#000"/><rect width="{W}" height="{H}" fill="url(#sg)" opacity=".5"/>'
-            f'{corners(24, 24, W-24, H-24)}<g transform="translate(56,52)">{title}</g>'
+            f'<defs>{grid("sg", 16)}</defs><rect width="{W}" height="{H}" fill="#000"/><rect width="{W}" height="900" fill="url(#sg)" opacity=".5"/>'
+            f'{corners(24, 24, W-24, H-24)}<g transform="translate(64,64)">{title}</g>'
             f'<g transform="translate({cx},{cy})">{rings}{axes}<g transform="scale(0)">'
             f'<animateTransform attributeName="transform" type="scale" from="0" to="1" begin="0.3s" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/>'
-            f'<polygon points="{shape}" fill="{BLUE}" fill-opacity=".22" stroke="{BLUE}" stroke-width="3" stroke-linejoin="round"/>{nodes}</g>{labels}</g></svg>')
+            f'<polygon points="{shape}" fill="{BLUE}" fill-opacity=".22" stroke="{BLUE}" stroke-width="4" stroke-linejoin="round"/>{nodes}</g>{labels}</g>'
+            f'<rect x="64" y="920" width="{W-128}" height="1" fill="#1C2A4D"/>{bars}</svg>')
 
 
 def activity():
@@ -442,23 +449,24 @@ def activity():
     except Exception:
         pass
     days.sort()
-    W, H, p, r = 1200, 675, 19, 7
+    W, H, p, r = 1200, 1350, 20, 7.5
     lv_c = [OFF, "#14306A", "#1F4FB8", BLUE, "#9DB8FF"]
     if not days:
         today = datetime.date.today()
         days = [((today - datetime.timedelta(days=i)).isoformat(), 0) for i in range(370, -1, -1)]
     first = datetime.date.fromisoformat(days[0][0])
     off = (first.weekday() + 1) % 7
-    x0, y0 = (W - 53 * p) / 2, 320
-    cols, months, seen = {}, [], set()
+    x0, y0 = (W - 53 * p) / 2, 400
+    cols, months, seen, per = {}, [], set(), {}
     for d, lv in days:
         dt = datetime.date.fromisoformat(d)
         k = off + (dt - first).days
         c, row = k // 7, k % 7
         cols.setdefault(c, []).append(f'<circle cx="{x0 + c * p + p / 2:.1f}" cy="{y0 + row * p + p / 2:.1f}" r="{r}" fill="{lv_c[lv]}"/>')
+        per[(dt.year, dt.month)] = per.get((dt.year, dt.month), 0) + (1 if lv else 0)
         if dt.day <= 7 and row == 0 and (dt.year, dt.month) not in seen:
             seen.add((dt.year, dt.month))
-            months.append(f'<text x="{x0 + c * p:.1f}" y="{y0 - 16}" fill="{GREY}" font-size="20" {MONO}>{dt.strftime("%b").upper()}</text>')
+            months.append(f'<text x="{x0 + c * p:.1f}" y="{y0 - 18}" fill="{GREY}" font-size="22" {MONO}>{dt.strftime("%b").upper()}</text>')
     cells = "".join(f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{0.3 + c * 0.025:.3f}s" dur="0.2s" fill="freeze"/>{"".join(v)}</g>' for c, v in sorted(cols.items()))
     streak = best = 0
     for _, lv in days:
@@ -469,16 +477,30 @@ def activity():
         if not lv:
             break
         cur += 1
-    title, _ = dots("ACTIVITY", 0, 0, 7, 2.6, WHITE)
-    num, nw = dots(str(total), 0, 0, 13, 5, WHITE, OFF)
-    stat = "".join(f'<text x="{x}" y="536" fill="{GREY}" font-size="22" letter-spacing="2" text-anchor="middle" {MONO}>{a}</text>'
-                   f'<text x="{x}" y="590" fill="{WHITE}" font-size="40" text-anchor="middle" {MONO}>{b}</text>'
-                   for x, a, b in [(W / 2 - 360, "CURRENT STREAK", f"{cur}D"), (W / 2, "BEST STREAK", f"{best}D"),
-                                   (W / 2 + 360, "ACTIVE DAYS", sum(1 for _, lv in days if lv))])
+    stat = "".join(f'<text x="{x}" y="680" fill="{GREY}" font-size="26" letter-spacing="2" text-anchor="middle" {MONO}>{a}</text>'
+                   f'<text x="{x}" y="748" fill="{WHITE}" font-size="54" text-anchor="middle" {MONO}>{b}</text>'
+                   for x, a, b in [(W / 2 - 370, "CURRENT STREAK", f"{cur}D"), (W / 2, "BEST STREAK", f"{best}D"),
+                                   (W / 2 + 370, "ACTIVE DAYS", sum(1 for _, lv in days if lv))])
+    last = sorted(per.items())[-12:]
+    top, bw, bx, base = max([1] + [v for _, v in last]), 64, 100, 1230
+    bars = ""
+    for i, ((yr, mo), v) in enumerate(last):
+        h = 300 * v / top
+        x = bx + i * 86
+        bars += (f'<rect x="{x}" y="{base - 300}" width="{bw}" height="300" rx="10" fill="{OFF}"/>'
+                 f'<rect x="{x}" y="{base}" width="{bw}" height="0" rx="10" fill="{BLUE}">'
+                 f'<animate attributeName="height" from="0" to="{h:.0f}" begin="{1 + i * 0.06:.2f}s" dur="0.6s" fill="freeze"/>'
+                 f'<animate attributeName="y" from="{base}" to="{base - h:.0f}" begin="{1 + i * 0.06:.2f}s" dur="0.6s" fill="freeze"/></rect>'
+                 f'<text x="{x + bw / 2}" y="{base + 40}" fill="{GREY}" font-size="22" text-anchor="middle" {MONO}>{datetime.date(yr, mo, 1).strftime("%b").upper()}</text>'
+                 f'<text x="{x + bw / 2}" y="{base - 312}" fill="{WHITE}" font-size="22" text-anchor="middle" {MONO}>{v}</text>')
+    title, _ = dots("ACTIVITY", 0, 0, 9, 3.4, WHITE)
+    num, nw = dots(str(total), 0, 0, 15, 5.8, WHITE, OFF)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
-            f'<rect width="{W}" height="{H}" fill="#000"/>{corners(24, 24, W-24, H-24)}<g transform="translate(56,52)">{title}</g>'
-            f'<g transform="translate(56,128)">{num}</g><text x="{80 + nw}" y="210" fill="{BLUE}" font-size="26" letter-spacing="2" {MONO}>CONTRIBUTIONS / YEAR</text>'
-            f'{"".join(months)}{cells}{stat}</svg>')
+            f'<rect width="{W}" height="{H}" fill="#000"/>{corners(24, 24, W-24, H-24)}<g transform="translate(64,64)">{title}</g>'
+            f'<g transform="translate(64,170)">{num}</g><text x="{100 + nw}" y="266" fill="{BLUE}" font-size="30" letter-spacing="2" {MONO}>CONTRIBUTIONS / YEAR</text>'
+            f'{"".join(months)}{cells}<rect x="64" y="600" width="{W-128}" height="1" fill="#1C2A4D"/>{stat}'
+            f'<rect x="64" y="810" width="{W-128}" height="1" fill="#1C2A4D"/>'
+            f'<text x="100" y="870" fill="{BLUE}" font-size="26" letter-spacing="2" {MONO}>ACTIVE DAYS / MONTH</text>{bars}</svg>')
 
 
 def watermark():
