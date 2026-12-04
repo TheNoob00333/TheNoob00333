@@ -123,16 +123,16 @@ def monogram(tool):
 
 
 def stack():
-    TW, TH, GAP, PER = 228, 168, 15, 5
-    out, y = [], 6
+    TW, TH, GAP, PER = 218, 168, 12, 5
+    out, y = [], 22
     for gi, (title, tools) in enumerate(P["stack"].items()):
         head, _ = dots(title, 0, 0, 3.2, 1.3, WHITE)
-        out.append(f'<text x="0" y="{y+19}" fill="{BLUE}" font-size="13" {MONO}>{gi+1:02d}</text>'
-                   f'<g transform="translate(34,{y+6})">{head}</g>'
-                   f'<rect x="0" y="{y+36}" width="1200" height="1" fill="#1C2A4D"/>')
+        out.append(f'<text x="24" y="{y+19}" fill="{BLUE}" font-size="13" {MONO}>{gi+1:02d}</text>'
+                   f'<g transform="translate(58,{y+6})">{head}</g>'
+                   f'<rect x="24" y="{y+36}" width="1152" height="1" fill="#1C2A4D"/>')
         y += 52
         for j, (tool, lvl) in enumerate(tools.items()):
-            x, ty = (j % PER) * (TW + GAP), y + (j // PER) * (TH + GAP)
+            x, ty = 24 + (j % PER) * (TW + GAP), y + (j // PER) * (TH + GAP)
             lvl = max(0, min(10, int(lvl)))
             uri = logo(tool)
             if uri:
@@ -146,7 +146,8 @@ def stack():
                        f'<text x="{x+TW-22}" y="{ty+38}" fill="{GREY}" font-size="12" text-anchor="end" {MONO}>{lvl:02d}/10</text>'
                        f'<text x="{x+24}" y="{ty+112}" fill="{WHITE}" font-size="16" {MONO}>{esc(tool)}</text>{meter}')
         y += ((len(tools) - 1) // PER + 1) * (TH + GAP) + 16
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {y}" width="1200" height="{y}">{"".join(out)}</svg>'
+    y += 8
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {y}" width="1200" height="{y}"><rect width="1200" height="{y}" rx="24" fill="#000"/>{"".join(out)}</svg>'
 
 
 def no_signal():
