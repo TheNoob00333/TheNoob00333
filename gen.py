@@ -306,6 +306,7 @@ def readme():
     about = "\n".join(f"  {l}" for l in P.get("about", []))
     tools = ", ".join(t for g in P["stack"].values() for t in g)
     blocks = {
+        "ticker": '<img src="assets/ticker.svg" width="100%" alt="' + esc(" + ".join(P.get("ticker", []))) + '"/>' if P.get("ticker") else "",
         "about": f"{FENCE}text\n> whoami\n{about}\n\n> status\n  {P['status']}  ·  {P['location']}\n{FENCE}",
         "stack": f'### <code>[#]</code> TOOLKIT\n<img src="assets/stack.svg" width="100%" alt="{esc(tools)}"/>',
         "works": "### <code>[#]</code> SELECTED WORKS\n" + grid_table(works, 2) if works else "",
@@ -330,6 +331,37 @@ def readme():
             f'<p align="center"><img src="{esc(banner_src)}" width="100%" alt="{esc(P["name"])}"/></p>\n\n'
             f'<p align="center">\n{chips}\n</p>\n\n<img src="assets/stats.svg" width="100%" alt="stats"/>\n\n' + "\n\n".join(body) +
             '\n\n<p align="center"><sub><code>● ● ● &nbsp;END OF TRANSMISSION&nbsp; ● ● ●</code></sub></p>\n')
+
+
+def ticker():
+    """LED marquee (Nothing Glyph style) from ticker = [...] in profile.toml; steps one dot at a time like a real sign."""
+    items = P.get("ticker", [])
+    if not items:
+        return ""
+    W, H, p, r = 1200, 92, 6, 2.3
+    parts, x = [], 0
+    for it in items:
+        t, tw = dots(it, 0, 0, p, r, WHITE)
+        s, sw = dots("+", 0, 0, p, r, BLUE)
+        parts.append(f'<g transform="translate({x},0)">{t}</g><g transform="translate({x+tw+4*p},0)">{s}</g>')
+        x += tw + sw + 8 * p
+    lane = "".join(parts)
+    n = int(W // x) + 2  # copies so the loop never shows a gap
+    steps = int(x // p)
+    vals = ";".join(f"{-k*p} 0" for k in range(steps + 1))
+    copies = "".join(f'<g transform="translate({i*x},0)">{lane}</g>' for i in range(n))
+    off = (f'<pattern id="led" width="{p}" height="{p}" patternUnits="userSpaceOnUse">'
+           f'<circle cx="{p/2}" cy="{p/2}" r="{r}" fill="{OFF}"/></pattern>')
+    fade = ('<linearGradient id="fd"><stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#000" stop-opacity="0"/>'
+            '<stop offset=".92" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
+            f'<defs>{off}{fade}<clipPath id="cl"><rect width="{W}" height="{H}" rx="24"/></clipPath></defs>'
+            f'<g clip-path="url(#cl)"><rect width="{W}" height="{H}" fill="#000"/>'
+            f'<rect x="0" y="{(H-7*p)/2-p/2}" width="{W}" height="{7*p}" fill="url(#led)" transform="translate({p/2},{p/2})"/>'
+            f'<g transform="translate({p/2},{(H-7*p)/2+p/2})"><g>{copies}'
+            f'<animateTransform attributeName="transform" type="translate" calcMode="discrete" values="{vals}" dur="{steps*0.05:.2f}s" repeatCount="indefinite"/></g></g>'
+            f'<rect width="{W}" height="{H}" fill="url(#fd)"/></g>'
+            f'{corners(12, 12, W-12, H-12, 14)}</svg>')
 
 
 def watermark():
@@ -385,6 +417,7 @@ if __name__ == "__main__":
     (a / "banner.svg").write_text(banner(), encoding="utf-8")
     (a / "stack.svg").write_text(stack(), encoding="utf-8")
     (a / "stats.svg").write_text(stats(), encoding="utf-8")
+    (a / "ticker.svg").write_text(ticker(), encoding="utf-8")
     (a / "no-signal.svg").write_text(no_signal(), encoding="utf-8")
     (ROOT / "README.md").write_text(readme(), encoding="utf-8")
     assert key("C++") == "cplusplus" and monogram("V-Ray") == "VR"
