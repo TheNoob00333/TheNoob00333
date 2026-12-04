@@ -1,11 +1,11 @@
 """Builds assets/*.svg and README.md from profile.toml. Run: python gen.py"""
-import tomllib, pathlib
+import tomllib, pathlib, re, base64, urllib.request
 from html import escape as esc
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).parent
 P = tomllib.loads((ROOT / "profile.toml").read_text(encoding="utf-8"))
-BLUE, DIM, OFF, WHITE, GREY = "#2F6BFF", "#0E1A33", "#101624", "#F2F2F2", "#7A8499"
+BLUE, DIM, OFF, WHITE, GREY = P.get("accent", "#2F6BFF"), "#0E1A33", "#101624", "#F2F2F2", "#7A8499"
 FENCE = "~" * 3  # code fence
 MONO = "font-family=\"'JetBrains Mono','Courier New',monospace\""
 
@@ -82,28 +82,71 @@ def banner():
 </svg>'''
 
 
+SI = {  # default simple-icons slugs; misses fall back to a pixel monogram
+    "sketchup": "sketchup", "autocad": "autocad", "3dsmax": "autodesk3dsmax",
+    "photoshop": "adobephotoshop", "illustrator": "adobeillustrator", "canva": "canva",
+    "msoffice": "microsoftoffice", "robloxstudio": "robloxstudio", "python": "python",
+    "html": "html5", "c": "csharp", "cplusplus": "cplusplus", "blender": "blender",
+    "figma": "figma", "unity": "unity", "javascript": "javascript", "lumion": "lumion",
+}
+MIME = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif"}
+
+
+def key(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower().replace("++", "plusplus"))
+
+
+def data_uri(path):
+    return f"data:{MIME[path.suffix.lower()]};base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def logo(tool):
+    """Uploaded logos/<tool>.* first, then simple-icons, else None."""
+    for f in sorted((ROOT / "logos").glob("*")):
+        if f.suffix.lower() in MIME and key(f.stem) == key(tool):
+            return data_uri(f)
+    slug = SI.get(key(tool))
+    if slug:
+        try:
+            req = urllib.request.Request(f"https://cdn.simpleicons.org/{slug}/F2F2F2", headers={"User-Agent": "profile-gen"})
+            svg = urllib.request.urlopen(req, timeout=10).read()
+            if svg.lstrip().startswith(b"<svg"):
+                return "data:image/svg+xml;base64," + base64.b64encode(svg).decode()
+        except Exception:
+            pass  # offline or unknown slug -> monogram
+    return None
+
+
+def monogram(tool):
+    words = re.findall(r"[A-Za-z0-9#+]+", tool)
+    return (words[0][0] + words[1][0]) if len(words) > 1 else tool[:2]
+
+
 def stack():
-    groups = list(P["stack"].items())
-    PW, ROW, TOP = 580, 34, 82
-    rows_per_line = [max(len(groups[i][1]), len(groups[i+1][1]) if i+1 < len(groups) else 0) for i in range(0, len(groups), 2)]
-    heights = [TOP + r * ROW + 20 for r in rows_per_line]
-    H = sum(heights) + 20 * (len(heights) - 1)
-    out, y = [], 0
-    for idx, (title, tools) in enumerate(groups):
-        line = idx // 2
-        x = 0 if idx % 2 == 0 else 620
-        py = sum(heights[:line]) + 20 * line
-        h = heights[line]
+    TW, TH, GAP, PER = 228, 168, 15, 5
+    out, y = [], 6
+    for gi, (title, tools) in enumerate(P["stack"].items()):
         head, _ = dots(title, 0, 0, 3.2, 1.3, WHITE)
-        out.append(f'<rect x="{x}" y="{py}" width="{PW}" height="{h}" rx="22" fill="#070707" stroke="#1C2A4D"/>'
-                   f'<text x="{x+28}" y="{py+42}" fill="{BLUE}" font-size="13" {MONO}>{idx+1:02d}</text>'
-                   f'<g transform="translate({x+62},{py+28})">{head}</g>')
+        out.append(f'<text x="0" y="{y+19}" fill="{BLUE}" font-size="13" {MONO}>{gi+1:02d}</text>'
+                   f'<g transform="translate(34,{y+6})">{head}</g>'
+                   f'<rect x="0" y="{y+36}" width="1200" height="1" fill="#1C2A4D"/>')
+        y += 52
         for j, (tool, lvl) in enumerate(tools.items()):
-            ty = py + TOP + j * ROW
+            x, ty = (j % PER) * (TW + GAP), y + (j // PER) * (TH + GAP)
             lvl = max(0, min(10, int(lvl)))
-            bars = "".join(f'<rect x="{x+300+k*22}" y="{ty-12}" width="16" height="14" rx="2" fill="{BLUE if k < lvl else OFF}"/>' for k in range(10))
-            out.append(f'<text x="{x+28}" y="{ty}" fill="{WHITE}" font-size="16" {MONO}>{esc(tool)}</text>{bars}')
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {H}" width="1200" height="{H}">{"".join(out)}</svg>'
+            uri = logo(tool)
+            if uri:
+                icon = f'<image href="{uri}" x="{x+24}" y="{ty+24}" width="52" height="52" preserveAspectRatio="xMidYMid meet"/>'
+            else:
+                m, mw = dots(monogram(tool), 0, 0, 4, 1.6, BLUE)
+                icon = (f'<rect x="{x+22}" y="{ty+22}" width="56" height="56" rx="12" fill="{OFF}"/>'
+                        f'<g transform="translate({x+50-mw/2:.1f},{ty+38})">{m}</g>')
+            meter = "".join(f'<circle cx="{x+30+k*12}" cy="{ty+TH-26}" r="3.4" fill="{BLUE if k < lvl else OFF}"/>' for k in range(10))
+            out.append(f'<rect x="{x+.5}" y="{ty+.5}" width="{TW-1}" height="{TH-1}" rx="20" fill="#070707" stroke="#1C2A4D"/>{icon}'
+                       f'<text x="{x+TW-22}" y="{ty+38}" fill="{GREY}" font-size="12" text-anchor="end" {MONO}>{lvl:02d}/10</text>'
+                       f'<text x="{x+24}" y="{ty+112}" fill="{WHITE}" font-size="16" {MONO}>{esc(tool)}</text>{meter}')
+        y += ((len(tools) - 1) // PER + 1) * (TH + GAP) + 16
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {y}" width="1200" height="{y}">{"".join(out)}</svg>'
 
 
 def no_signal():
@@ -123,64 +166,74 @@ LINKS = {  # key: (label, simple-icons logo)
 }
 
 
+IMG = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg")
+
+
+def badge(label, logo, href):
+    return (f'<a href="{esc(href)}"><img src="https://img.shields.io/badge/{quote(label)}-000000?style=for-the-badge'
+            f'&logo={logo}&logoColor={BLUE.lstrip("#")}" alt="{esc(label)}"/></a>')
+
+
+def grid_table(cells, per):
+    return "<table>" + "".join(f"<tr>{''.join(cells[i:i+per])}</tr>" for i in range(0, len(cells), per)) + "</table>"
+
+
 def readme():
     links = []
-    for k, (label, logo) in LINKS.items():
+    for k, (label, lg) in LINKS.items():
         url = P.get("links", {}).get(k, "").strip()
         if url:
-            href = f"mailto:{url}" if k == "email" and "@" in url and not url.startswith("mailto:") else url
-            links.append(f'<a href="{esc(href)}"><img src="https://img.shields.io/badge/{quote(label)}-000000?style=for-the-badge&logo={logo}&logoColor=2F6BFF" alt="{label}"/></a>')
-    links_md = "\n".join(links) or "<sub><code>LINKS LOADING…</code></sub>"
+            links.append(badge(label, lg, f"mailto:{url}" if k == "email" and not url.startswith("mailto:") else url))
+    links += [badge(l["label"], key(l["label"]), l["url"]) for l in P.get("more_links", []) if l.get("url")]
 
-    works = P.get("works", [])
-    cells = []
-    for w in works:
+    works, used = [], {P.get("banner_image", "")}
+    for w in P.get("works", []):
         img = w.get("image") or "assets/no-signal.svg"
+        used.add(img)
         pic = f'<img src="{esc(img)}" width="100%"/>'
         if w.get("link"):
             pic = f'<a href="{esc(w["link"])}">{pic}</a>'
-        cells.append(f'<td width="50%" valign="top">{pic}<br/><b>{esc(w["title"])}</b><br/>'
+        works.append(f'<td width="50%" valign="top">{pic}<br/><b>{esc(w["title"])}</b><br/>'
                      f'<sub>{esc(w.get("desc", ""))}</sub><br/><sub><code>{esc(w.get("tools", ""))}</code></sub></td>')
-    rows = "".join(f"<tr>{''.join(cells[i:i+2])}</tr>" for i in range(0, len(cells), 2))
+
+    shots = [f for f in sorted((ROOT / "works").glob("*")) if f.suffix.lower() in IMG and f"works/{f.name}" not in used]
+    gallery = [f'<td width="33%" valign="top"><a href="{quote("works/" + f.name)}"><img src="{quote("works/" + f.name)}" width="100%"/></a>'
+               f'<br/><sub>{esc(re.sub(r"[_-]+", " ", f.stem))}</sub></td>' for f in shots]
 
     about = "\n".join(f"  {l}" for l in P.get("about", []))
     tools = ", ".join(t for g in P["stack"].values() for t in g)
-    return f'''<!-- AUTO-GENERATED by gen.py — edit profile.toml instead -->
-<p align="center"><img src="assets/banner.svg" width="100%" alt="{esc(P["name"])}"/></p>
-
-<p align="center">
-<code>{esc(P["role"])}</code>&nbsp;·&nbsp;<code>3D VISUALIZER</code>&nbsp;·&nbsp;<code>PART-TIME CODER</code>
-</p>
-
-{FENCE}text
-> whoami
-{about}
-
-> status
-  {P["status"]}  ·  {P["location"]}
-{FENCE}
-
-### <code>[01]</code> TOOLKIT
-<img src="assets/stack.svg" width="100%" alt="{esc(tools)}"/>
-
-### <code>[02]</code> SELECTED WORKS
-<table>{rows}</table>
-
-### <code>[03]</code> LINKS
-<p>
-{links_md}
-</p>
-
-<p align="center"><sub><code>● ● ● &nbsp;END OF TRANSMISSION&nbsp; ● ● ●</code></sub></p>
-'''
+    blocks = {
+        "about": f"{FENCE}text\n> whoami\n{about}\n\n> status\n  {P['status']}  ·  {P['location']}\n{FENCE}",
+        "stack": f'### <code>[#]</code> TOOLKIT\n<img src="assets/stack.svg" width="100%" alt="{esc(tools)}"/>',
+        "works": "### <code>[#]</code> SELECTED WORKS\n" + grid_table(works, 2) if works else "",
+        "gallery": "### <code>[#]</code> GALLERY\n" + grid_table(gallery, 3) if gallery else "",
+        "links": "### <code>[#]</code> LINKS\n<p>\n" + ("\n".join(links) or "<sub><code>LINKS LOADING…</code></sub>") + "\n</p>",
+    }
+    body, n = [], 0
+    for sec in P.get("sections", list(blocks)):
+        b = blocks.get(sec, "")
+        if b:
+            if "[#]" in b:
+                n += 1
+                b = b.replace("[#]", f"[{n:02d}]")
+            body.append(b)
+    chips = "&nbsp;·&nbsp;".join(f"<code>{esc(c)}</code>" for c in P.get("chips", []))
+    banner_src = P.get("banner_image") or "assets/banner.svg"
+    return (f'<!-- AUTO-GENERATED by gen.py — edit profile.toml instead -->\n'
+            f'<p align="center"><img src="{esc(banner_src)}" width="100%" alt="{esc(P["name"])}"/></p>\n\n'
+            f'<p align="center">\n{chips}\n</p>\n\n' + "\n\n".join(body) +
+            '\n\n<p align="center"><sub><code>● ● ● &nbsp;END OF TRANSMISSION&nbsp; ● ● ●</code></sub></p>\n')
 
 
 if __name__ == "__main__":
     a = ROOT / "assets"
     a.mkdir(exist_ok=True)
+    (ROOT / "logos").mkdir(exist_ok=True)
+    (ROOT / "works").mkdir(exist_ok=True)
     (a / "banner.svg").write_text(banner(), encoding="utf-8")
     (a / "stack.svg").write_text(stack(), encoding="utf-8")
     (a / "no-signal.svg").write_text(no_signal(), encoding="utf-8")
     (ROOT / "README.md").write_text(readme(), encoding="utf-8")
+    assert key("C++") == "cplusplus" and monogram("V-Ray") == "VR"
     assert all(len(g) == 35 for g in F.values()), "font glyph must be 35 dots"
     print("built:", P["name"])
