@@ -306,7 +306,6 @@ def readme():
     about = "\n".join(f"  {l}" for l in P.get("about", []))
     tools = ", ".join(t for g in P["stack"].values() for t in g)
     blocks = {
-        "plan": '<img src="assets/plan.svg" width="100%" alt="Animated floor plan drawing itself"/>',
         "about": f"{FENCE}text\n> whoami\n{about}\n\n> status\n  {P['status']}  ·  {P['location']}\n{FENCE}",
         "stack": f'### <code>[#]</code> TOOLKIT\n<img src="assets/stack.svg" width="100%" alt="{esc(tools)}"/>',
         "works": "### <code>[#]</code> SELECTED WORKS\n" + grid_table(works, 2) if works else "",
@@ -331,43 +330,6 @@ def readme():
             f'<p align="center"><img src="{esc(banner_src)}" width="100%" alt="{esc(P["name"])}"/></p>\n\n'
             f'<p align="center">\n{chips}\n</p>\n\n<img src="assets/stats.svg" width="100%" alt="stats"/>\n\n' + "\n\n".join(body) +
             '\n\n<p align="center"><sub><code>● ● ● &nbsp;END OF TRANSMISSION&nbsp; ● ● ●</code></sub></p>\n')
-
-
-def plan():
-    """Animated floor plan that draws itself (walls -> openings -> furniture), loops; title block on the right."""
-    W, H, T = 1200, 300, 12
-    walls = ["M240 260H60V40H660V260H300", "M240 252H68V48H652V252H300", "M400 48V170", "M408 48V170"]
-    opens = ["M120 40H220M120 48H220M120 44H220", "M300 260V200", "M300 200A60 60 0 0 0 240 260"]
-    furn = ["M500 60H640V160H500Z", "M560 60V160", "M610 72H630V102H610ZM610 118H630V148H610Z",
-            "M90 180H230V230H90Z", "M90 192H230", "M132 130A28 28 0 1 0 188 130A28 28 0 1 0 132 130",
-            "M290 84H350V136H290Z", "M300 72H340V80H300ZM300 140H340V148H300Z",
-            "M440 252V204H652", "M560 228A10 10 0 1 0 580 228A10 10 0 1 0 560 228"]
-    dim = ["M60 22H660M60 16V28M660 16V28"]
-    seq = [(p, BLUE, 2.4) for p in walls] + [(p, BLUE, 1.6) for p in opens] + [(p, WHITE, 1.3) for p in furn] + [(p, GREY, 1) for p in dim]
-    out, n = [], len(seq)
-    for i, (d, c, w) in enumerate(seq):
-        a = 0.04 + 0.55 * i / n
-        b = a + 0.08
-        out.append(f'<path d="{d}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round">'
-                   f'<animate attributeName="stroke-dashoffset" values="1;1;0;0;1" keyTimes="0;{a:.3f};{b:.3f};0.9;1" dur="{T}s" repeatCount="indefinite"/></path>')
-    fade = f'<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.6;0.66;0.9;1" dur="{T}s" repeatCount="indefinite"/>'
-    lab = "".join(f'<text x="{x}" y="{y}" fill="{GREY}" font-size="11" letter-spacing="2" {MONO}>{t}</text>'
-                  for x, y, t in [(250, 210, "LIVING"), (440, 110, "BED"), (300, 70, "DINING"), (470, 245, "KITCHEN")])
-    lab += f'<text x="360" y="16" fill="{GREY}" font-size="10" text-anchor="middle" {MONO}>15000</text>'
-    title, tw = dots("PLAN 01", 0, 0, 5, 1.9, WHITE)
-    rows = [("PROJECT", "STUDIO UNIT"), ("SCALE", "1:50"), ("DRAWN BY", P["name"]), ("STATUS", "DRAWING...")]
-    tb = "".join(f'<rect x="740" y="{120+k*36}" width="420" height="1" fill="#1C2A4D"/>'
-                 f'<text x="756" y="{143+k*36}" fill="{GREY}" font-size="12" letter-spacing="2" {MONO}>{esc(a)}</text>'
-                 f'<text x="1144" y="{143+k*36}" fill="{WHITE}" font-size="12" letter-spacing="2" text-anchor="end" {MONO}>{esc(b)}</text>'
-                 for k, (a, b) in enumerate(rows))
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
-            f'<defs>{grid("pg", 20, "#0B1428")}</defs><rect width="{W}" height="{H}" rx="24" fill="#000"/>'
-            f'<rect x="24" y="0" width="680" height="{H}" fill="url(#pg)"/>{corners(12, 12, W-12, H-12, 14)}'
-            f'<g transform="translate(10,0)">{"".join(out)}<g opacity="0">{fade}{lab}</g></g>'
-            f'<rect x="724" y="40" width="452" height="220" rx="14" fill="none" stroke="#1C2A4D"/>'
-            f'<g transform="translate(756,66)">{title}</g>'
-            f'<circle cx="1140" cy="82" r="6" fill="{BLUE}"><animate attributeName="opacity" values="1;0.15;1" dur="1.6s" repeatCount="indefinite"/></circle>'
-            f'{tb}</svg>')
 
 
 def watermark():
@@ -423,7 +385,6 @@ if __name__ == "__main__":
     (a / "banner.svg").write_text(banner(), encoding="utf-8")
     (a / "stack.svg").write_text(stack(), encoding="utf-8")
     (a / "stats.svg").write_text(stats(), encoding="utf-8")
-    (a / "plan.svg").write_text(plan(), encoding="utf-8")
     (a / "no-signal.svg").write_text(no_signal(), encoding="utf-8")
     (ROOT / "README.md").write_text(readme(), encoding="utf-8")
     assert key("C++") == "cplusplus" and monogram("V-Ray") == "VR"
