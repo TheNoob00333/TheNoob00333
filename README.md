@@ -2,7 +2,7 @@
 <p align="center"><img src="assets/banner.svg" width="100%" alt="THE NOOB"/></p>
 
 <p align="center">
-
+<code>INTERIOR DESIGNER</code>&nbsp;·&nbsp;<code>3D VISUALIZER</code>&nbsp;·&nbsp;<code>PART-TIME CODER</code>
 </p>
 
 ~~~text
