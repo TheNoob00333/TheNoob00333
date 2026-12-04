@@ -18,7 +18,7 @@ banner_image = ""                     # อยากใช้รูปแบน�
 chips    = ["INTERIOR DESIGNER", "3D VISUALIZER", "PART-TIME CODER"]
 
 # ลำดับหัวข้อ (ลบชื่อออก = ซ่อน, สลับลำดับได้)
-sections = ["about", "stack", "works", "gallery", "links"]
+sections = ["about", "stack", "works", "gallery", "links", "allimages"]
 
 about = [
   "Interior design student who thinks in plans, sections and light.",
