@@ -7,6 +7,8 @@
 
 <img src="assets/stats.svg" width="100%" alt="stats"/>
 
+<img src="assets/ticker.svg" width="100%" alt="NOW DESIGNING: TOURIST SERVICE POINT - BANG KRACHAO + BUILDING GATO: A DESKTOP CAT THAT TALKS + RENDERS IN D5 / ENSCAPE / V-RAY / CORONA + OPEN FOR INTERNSHIP"/>
+
 ~~~text
 > whoami
   Interior design student at KMUTNB who thinks in plans, sections and light.
@@ -41,13 +43,7 @@
 #### ฮอมขวัญ — Hom Kwan
 <img src="assets/slides-homkwan.svg" width="100%" alt="ฮอมขวัญ — Hom Kwan slideshow"/>
 
-### <code>[05]</code> LINKS
-<p>
-<a href="https://www.instagram.com/tnb_gato331"><img src="https://img.shields.io/badge/Instagram-000000?style=for-the-badge&logo=instagram&logoColor=2F6BFF" alt="Instagram"/></a>
-<a href="mailto:yppk51ppap@gmail.com"><img src="https://img.shields.io/badge/Email-000000?style=for-the-badge&logo=gmail&logoColor=2F6BFF" alt="Email"/></a>
-</p>
-
-### <code>[06]</code> ALL IMAGES
+### <code>[05]</code> ALL IMAGES
 #### Bedroom Series — 3ds Max
 <table><tr><td width="33%"><a href="works/3dsmax-02.webp"><img src="works/3dsmax-02.webp" width="100%"/></a></td></tr></table>
 
@@ -60,8 +56,14 @@
 #### ฮอมขวัญ — Hom Kwan
 <table><tr><td width="33%"><a href="works/homkwan-01.webp"><img src="works/homkwan-01.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-02.webp"><img src="works/homkwan-02.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-03.webp"><img src="works/homkwan-03.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/homkwan-04.webp"><img src="works/homkwan-04.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-05.webp"><img src="works/homkwan-05.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-06.webp"><img src="works/homkwan-06.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/homkwan-07.webp"><img src="works/homkwan-07.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-08.webp"><img src="works/homkwan-08.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-09.webp"><img src="works/homkwan-09.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/homkwan-10.webp"><img src="works/homkwan-10.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-12.webp"><img src="works/homkwan-12.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-13.webp"><img src="works/homkwan-13.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/homkwan-14.webp"><img src="works/homkwan-14.webp" width="100%"/></a></td></tr></table>
 
-### <code>[07]</code> IN PROGRESS
+### <code>[06]</code> IN PROGRESS
 - **Tourist Service Point — Bang Krachao** — Rest stop &amp; info point at Bang Nam Phueng floating market. <sub><code>SketchUp · D5 · Canva</code></sub>
 - **Project Summon RPG** — Anime summon RPG built in Roblox Studio (Luau). <sub><code>Roblox Studio</code></sub>
+
+### <code>[07]</code> LINKS
+<p>
+<a href="https://www.instagram.com/tnb_gato331"><img src="https://img.shields.io/badge/Instagram-000000?style=for-the-badge&logo=instagram&logoColor=2F6BFF" alt="Instagram"/></a>
+<a href="mailto:yppk51ppap@gmail.com"><img src="https://img.shields.io/badge/Email-000000?style=for-the-badge&logo=gmail&logoColor=2F6BFF" alt="Email"/></a>
+</p>
 
 <p align="center"><sub><code>● ● ● &nbsp;END OF TRANSMISSION&nbsp; ● ● ●</code></sub></p>
