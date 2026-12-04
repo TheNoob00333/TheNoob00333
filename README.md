@@ -6,6 +6,8 @@
 
 <img src="assets/stats.svg" width="100%" alt="stats"/>
 
+<p align="center"><a href="https://github.com/TheNoob00333/Gato"><img src="assets/gato.svg" width="100%" alt="Gato"/></a></p>
+
 <img src="assets/scan.svg" width="100%" alt="Profile scan: THE NOOB"/>
 
 ~~~text
