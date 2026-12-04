@@ -215,8 +215,13 @@ def readme():
                      f'<sub>{esc(w.get("desc", ""))}</sub><br/><sub><code>{esc(w.get("tools", ""))}</code></sub></td>')
 
     shots = [f for f in sorted((ROOT / "works").glob("*")) if f.suffix.lower() in IMG and f"works/{f.name}" not in used]
-    gallery = [f'<td width="33%" valign="top"><a href="{quote("works/" + f.name)}"><img src="{quote("works/" + f.name)}" width="100%"/></a>'
-               f'<br/><sub>{esc(re.sub(r"[_-]+", " ", f.stem))}</sub></td>' for f in shots]
+    names = {re.sub(r"-\d+$", "", pathlib.Path(w["image"]).stem): w["title"] for w in P.get("works", []) if w.get("image")}
+    groups = {}
+    for f in shots:
+        groups.setdefault(re.sub(r"-\d+$", "", f.stem), []).append(f)  # banjob-02.webp -> banjob
+    gallery = "\n\n".join(f"#### {esc(names.get(k, k))}\n" + grid_table(
+        [f'<td width="33%"><a href="{quote("works/" + f.name)}"><img src="{quote("works/" + f.name)}" width="100%"/></a></td>' for f in fs], 3)
+        for k, fs in groups.items())
 
     about = "\n".join(f"  {l}" for l in P.get("about", []))
     tools = ", ".join(t for g in P["stack"].values() for t in g)
@@ -224,7 +229,7 @@ def readme():
         "about": f"{FENCE}text\n> whoami\n{about}\n\n> status\n  {P['status']}  ·  {P['location']}\n{FENCE}",
         "stack": f'### <code>[#]</code> TOOLKIT\n<img src="assets/stack.svg" width="100%" alt="{esc(tools)}"/>',
         "works": "### <code>[#]</code> SELECTED WORKS\n" + grid_table(works, 2) if works else "",
-        "gallery": "### <code>[#]</code> GALLERY\n" + grid_table(gallery, 3) if gallery else "",
+        "gallery": "### <code>[#]</code> MORE FROM EACH PROJECT\n" + gallery if gallery else "",
         "links": "### <code>[#]</code> LINKS\n<p>\n" + ("\n".join(links) or "<sub><code>LINKS LOADING…</code></sub>") + "\n</p>",
     }
     body, n = [], 0
