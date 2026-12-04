@@ -82,12 +82,25 @@ def banner():
 </svg>'''
 
 
-SI = {  # default simple-icons slugs; misses fall back to a pixel monogram
-    "sketchup": "sketchup", "autocad": "autocad", "3dsmax": "autodesk3dsmax",
-    "photoshop": "adobephotoshop", "illustrator": "adobeillustrator", "canva": "canva",
-    "msoffice": "microsoftoffice", "robloxstudio": "robloxstudio", "python": "python",
-    "html": "html5", "c": "csharp", "cplusplus": "cplusplus", "blender": "blender",
-    "figma": "figma", "unity": "unity", "javascript": "javascript", "lumion": "lumion",
+D = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/"
+CH = "https://static.chaos.com/images/assets/000/024/"
+FAV = "https://www.google.com/s2/favicons?sz=128&domain="
+LOGOS = {  # official colour icons by tool name; other tools try simple-icons, then a pixel monogram
+    "sketchup": FAV + "sketchup.com",
+    "3dsmax": CH + "111/original/integrations-list-logo-3ds-max-32x32.svg",
+    "vray": CH + "029/original/product-bar-icon-v-ray-color-40x40.svg",
+    "corona": CH + "034/original/product-bar-icon-corona-color-40x40.svg",
+    "enscape": CH + "038/original/product-bar-icon-enscape-color-40x40.svg",
+    "d5render": FAV + "d5render.com", "d5": FAV + "d5render.com",
+    "photoshop": D + "photoshop/photoshop-original.svg",
+    "illustrator": D + "illustrator/illustrator-original.svg",
+    "canva": D + "canva/canva-original.svg",
+    "msoffice": FAV + "office.com", "microsoftoffice": FAV + "office.com",
+    "robloxstudio": FAV + "create.roblox.com",
+    "python": D + "python/python-original.svg",
+    "html": D + "html5/html5-original.svg",
+    "c": D + "csharp/csharp-original.svg",
+    "cplusplus": D + "cplusplus/cplusplus-original.svg",
 }
 MIME = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif"}
 
@@ -100,21 +113,25 @@ def data_uri(path):
     return f"data:{MIME[path.suffix.lower()]};base64," + base64.b64encode(path.read_bytes()).decode()
 
 
+def fetch(url):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 profile-gen"})
+        r = urllib.request.urlopen(req, timeout=15)
+        body, ctype = r.read(), r.headers.get_content_type()
+        if ctype.startswith("image/") and len(body) > 300:  # tiny = favicon placeholder
+            return f"data:{ctype};base64," + base64.b64encode(body).decode()
+    except Exception:
+        pass  # offline / missing -> next source
+    return None
+
+
 def logo(tool):
-    """Uploaded logos/<tool>.* first, then simple-icons, else None."""
+    """logos/<tool>.* (your upload) > official icon > simple-icons > None (monogram)."""
     for f in sorted((ROOT / "logos").glob("*")):
         if f.suffix.lower() in MIME and key(f.stem) == key(tool):
             return data_uri(f)
-    slug = SI.get(key(tool))
-    if slug:
-        try:
-            req = urllib.request.Request(f"https://cdn.simpleicons.org/{slug}/F2F2F2", headers={"User-Agent": "profile-gen"})
-            svg = urllib.request.urlopen(req, timeout=10).read()
-            if svg.lstrip().startswith(b"<svg"):
-                return "data:image/svg+xml;base64," + base64.b64encode(svg).decode()
-        except Exception:
-            pass  # offline or unknown slug -> monogram
-    return None
+    k = key(tool)
+    return (LOGOS.get(k) and fetch(LOGOS[k])) or fetch(f"https://cdn.simpleicons.org/{k}/F2F2F2")
 
 
 def monogram(tool):
