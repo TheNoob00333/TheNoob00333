@@ -97,6 +97,7 @@ LOGOS = {  # official colour icons by tool name; other tools try simple-icons, t
     "canva": D + "canva/canva-original.svg",
     "msoffice": FAV + "office.com", "microsoftoffice": FAV + "office.com",
     "robloxstudio": FAV + "create.roblox.com",
+    "lightroom": FAV + "lightroom.adobe.com", "adobelightroom": FAV + "lightroom.adobe.com",
     "python": D + "python/python-original.svg",
     "html": D + "html5/html5-original.svg",
     "c": D + "csharp/csharp-original.svg",
@@ -175,6 +176,32 @@ def no_signal():
 <text x="300" y="250" fill="{GREY}" font-size="13" letter-spacing="2" text-anchor="middle" {MONO}>ADD IMAGE → works/</text></svg>'''
 
 
+def slideshow(key, files):
+    """Animated crossfade SVG of a project's images (GitHub strips JS, SMIL still plays)."""
+    from PIL import Image  # installed by the workflow
+    import io
+    W, H, T, n = 1200, 675, 3.5, len(files)
+    s, f = 1 / n, 0.12 / n
+    dots_ = "".join(f'<circle cx="{60+i*16}" cy="{H-34}" r="4" fill="#3A4255"/>' for i in range(n))
+    slides = []
+    for i, p in enumerate(files):
+        im = Image.open(p).convert("RGB")
+        im.thumbnail((960, 540))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=58, optimize=True)
+        uri = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+        anim = "" if n == 1 else (f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;{f:.4f};{s:.4f};{s+f:.4f};1" '
+                                  f'dur="{n*T}s" begin="{i*T}s" repeatCount="indefinite"/>')
+        slides.append(f'<g opacity="{1 if n == 1 else 0}">{anim}'
+                      f'<image href="{uri}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="xMidYMid meet"/>'
+                      f'<circle cx="{60+i*16}" cy="{H-34}" r="4" fill="{BLUE}"/>'
+                      f'<text x="{W-60}" y="{H-28}" fill="{WHITE}" font-size="16" letter-spacing="3" text-anchor="end" {MONO}>{i+1:02d} / {n:02d}</text></g>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
+            f'<rect width="{W}" height="{H}" fill="#000"/>{"".join(slides)}'
+            f'<rect x="40" y="{H-50}" width="{n*16+24}" height="32" rx="16" fill="#000" opacity=".55"/>{dots_}'
+            f'{corners(24, 24, W-24, H-24)}</svg>')
+
+
 LINKS = {  # key: (label, simple-icons logo)
     "instagram": ("Instagram", "instagram"), "behance": ("Behance", "behance"),
     "pinterest": ("Pinterest", "pinterest"), "linkedin": ("LinkedIn", "linkedin"),
@@ -219,7 +246,11 @@ def readme():
     groups = {}
     for f in shots:
         groups.setdefault(re.sub(r"-\d+$", "", f.stem), []).append(f)  # banjob-02.webp -> banjob
-    gallery = "\n\n".join(f"#### {esc(names.get(k, k))}\n" + grid_table(
+    covers = {re.sub(r"-\d+$", "", pathlib.Path(w["image"]).stem): ROOT / w["image"] for w in P.get("works", []) if w.get("image")}
+    for k, fs in groups.items():
+        cover = [covers[k]] if k in covers and covers[k].exists() else []
+        (ROOT / "assets" / f"slides-{k}.svg").write_text(slideshow(k, cover + fs), encoding="utf-8")
+    gallery = "\n\n".join(f"#### {esc(names.get(k, k))}\n" + f'<img src="assets/slides-{k}.svg" width="100%" alt="{esc(names.get(k, k))} slideshow"/>\n\n' + grid_table(
         [f'<td width="33%"><a href="{quote("works/" + f.name)}"><img src="{quote("works/" + f.name)}" width="100%"/></a></td>' for f in fs], 3)
         for k, fs in groups.items())
 
