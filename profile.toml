@@ -1,14 +1,24 @@
 # ============================================================
-#  แก้ข้อมูลโปรไฟล์ทั้งหมดที่ไฟล์นี้ไฟล์เดียว
-#  กด ✏️ บน GitHub → แก้ → Commit แล้วรอสัก 1 นาที
-#  ระบบจะวาดแบนเนอร์และ README ใหม่ให้อัตโนมัติ
+#  วิธีแก้โปรไฟล์ (ทุกอย่างอยู่ที่ไฟล์นี้ + 2 โฟลเดอร์)
+#  1) แก้ข้อความ  : กด ✏️ ไฟล์นี้ → แก้ → Commit (รอ ~1 นาที)
+#  2) เพิ่มรูปผลงาน : Add file → Upload files ลงโฟลเดอร์ works/
+#                    รูปไหนไม่ได้ผูกกับ [[works]] จะขึ้นใน GALLERY เอง
+#  3) เปลี่ยนโลโก้  : อัปโหลดรูปลง logos/ ตั้งชื่อตามโปรแกรม
+#                    เช่น logos/V-Ray.png , logos/D5 Render.svg
+#  ไม่ต้องแตะไฟล์อื่น ระบบสร้างหน้าใหม่ให้อัตโนมัติ
 # ============================================================
 
 name     = "THE NOOB"                 # ชื่อบนแบนเนอร์ (A-Z 0-9 เท่านั้น)
-role     = "INTERIOR DESIGNER"        # บรรทัดสีน้ำเงินใต้ชื่อ
-tagline  = "SPACE / LIGHT / MATERIAL" # ข้อความเล็กมุมล่างแบนเนอร์
+role     = "INTERIOR DESIGNER"        # บรรทัดใต้ชื่อ
+tagline  = "SPACE / LIGHT / MATERIAL" # ข้อความมุมล่างขวาแบนเนอร์
 location = "THAILAND"
-status   = "OPEN FOR INTERNSHIP"     # สถานะตอนนี้ เช่น OPEN FOR WORK
+status   = "OPEN FOR INTERNSHIP"
+accent   = "#2F6BFF"                  # สีธีม (โค้ดสี HEX)
+banner_image = ""                     # อยากใช้รูปแบนเนอร์เอง ใส่ เช่น "works/banner.png"
+chips    = ["INTERIOR DESIGNER", "3D VISUALIZER", "PART-TIME CODER"]
+
+# ลำดับหัวข้อ (ลบชื่อออก = ซ่อน, สลับลำดับได้)
+sections = ["about", "stack", "works", "gallery", "links"]
 
 about = [
   "Interior design student who thinks in plans, sections and light.",
@@ -17,10 +27,10 @@ about = [
   "Side quest: building Roblox games and small Python tools.",
 ]
 
-# ---------- ลิงก์ (เว้นว่าง "" = ไม่แสดง, ใส่ลิงก์เต็มเมื่อพร้อม) ----------
+# ---------- ลิงก์ (เว้นว่าง "" = ไม่แสดง) ----------
 [links]
 instagram = ""   # https://instagram.com/xxx
-behance   = ""   # https://behance.net/xxx
+behance   = ""
 pinterest = ""
 linkedin  = ""
 facebook  = ""
@@ -30,16 +40,22 @@ line      = ""
 website   = ""
 email     = ""   # you@mail.com
 
-# ---------- เครื่องมือ (ระดับ 1-10) ----------
+# ลิงก์แอปอื่นๆ ที่ไม่มีด้านบน (คัดลอกบล็อกเพิ่มได้)
+# [[more_links]]
+# label = "ArtStation"
+# url   = "https://artstation.com/xxx"
+
+# ---------- เครื่องมือ: "ชื่อ" = ระดับ 1-10 ----------
+# เพิ่ม/ลบโปรแกรม หรือกลุ่มใหม่ได้เลย โลโก้หาให้อัตโนมัติ
+# ถ้าหาไม่เจอจะขึ้นตัวย่อแบบพิกเซล → อัปโหลดโลโก้เองลง logos/
 [stack]
 "MODEL / DRAW"     = { "SketchUp" = 9, "AutoCAD" = 8, "3ds Max" = 7 }
 "RENDER"           = { "V-Ray" = 8, "Corona" = 7, "Enscape" = 8, "D5 Render" = 8 }
 "GRAPHIC / OFFICE" = { "Photoshop" = 8, "Illustrator" = 7, "Canva" = 9, "MS Office" = 9 }
 "CODE / SIDE"      = { "Roblox Studio" = 6, "Python" = 5, "HTML" = 5, "C#" = 3, "C++" = 3 }
 
-# ---------- ผลงาน (คัดลอกบล็อก [[works]] เพื่อเพิ่มชิ้นใหม่) ----------
-# อัปโหลดรูปไว้ในโฟลเดอร์ works/ แล้วใส่ชื่อไฟล์ เช่น image = "works/lobby.jpg"
-# ไม่ใส่รูป = ขึ้นจอ NO SIGNAL ให้เอง
+# ---------- ผลงานเด่น (คัดลอกบล็อก [[works]] เพื่อเพิ่ม) ----------
+# image = รูปในโฟลเดอร์ works/  ·  link = ลิงก์ไป Behance/Canva/วิดีโอ
 [[works]]
 title = "Tourist Service Point — Bang Krachao"
 desc  = "Rest stop & info point at Bang Nam Phueng floating market."
