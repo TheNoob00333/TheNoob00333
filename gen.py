@@ -322,6 +322,9 @@ def readme():
             if "[#]" in b:
                 n += 1
                 b = b.replace("[#]", f"[{n:02d}]")
+            if sec in P.get("collapse", []) and b.startswith("### "):
+                head, _, rest = b.partition("\n")
+                b = f"<details>\n<summary><b>{head[4:]}</b> &nbsp;<sub>▸ CLICK TO EXPAND</sub></summary>\n\n{rest}\n\n</details>"
             body.append(b)
     chips = "&nbsp;·&nbsp;".join(f"<code>{esc(c)}</code>" for c in P.get("chips", []))
     banner_src = P.get("banner_image") or "assets/banner.svg"
