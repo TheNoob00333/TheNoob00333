@@ -24,12 +24,18 @@
 
 ### <code>[03]</code> MORE FROM EACH PROJECT
 #### Bedroom Series — 3ds Max
+<img src="assets/slides-3dsmax.svg" width="100%" alt="Bedroom Series — 3ds Max slideshow"/>
+
 <table><tr><td width="33%"><a href="works/3dsmax-02.webp"><img src="works/3dsmax-02.webp" width="100%"/></a></td></tr></table>
 
 #### บรรจบ { I I ) { — Poshtel
+<img src="assets/slides-banjob.svg" width="100%" alt="บรรจบ { I I ) { — Poshtel slideshow"/>
+
 <table><tr><td width="33%"><a href="works/banjob-02.webp"><img src="works/banjob-02.webp" width="100%"/></a></td><td width="33%"><a href="works/banjob-03.webp"><img src="works/banjob-03.webp" width="100%"/></a></td><td width="33%"><a href="works/banjob-04.webp"><img src="works/banjob-04.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/banjob-05.webp"><img src="works/banjob-05.webp" width="100%"/></a></td><td width="33%"><a href="works/banjob-06.webp"><img src="works/banjob-06.webp" width="100%"/></a></td><td width="33%"><a href="works/banjob-07.webp"><img src="works/banjob-07.webp" width="100%"/></a></td></tr></table>
 
 #### ฮอมขวัญ — Hom Kwan
+<img src="assets/slides-homkwan.svg" width="100%" alt="ฮอมขวัญ — Hom Kwan slideshow"/>
+
 <table><tr><td width="33%"><a href="works/homkwan-01.webp"><img src="works/homkwan-01.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-02.webp"><img src="works/homkwan-02.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-03.webp"><img src="works/homkwan-03.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/homkwan-04.webp"><img src="works/homkwan-04.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-05.webp"><img src="works/homkwan-05.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-06.webp"><img src="works/homkwan-06.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/homkwan-07.webp"><img src="works/homkwan-07.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-08.webp"><img src="works/homkwan-08.webp" width="100%"/></a></td><td width="33%"><a href="works/homkwan-09.webp"><img src="works/homkwan-09.webp" width="100%"/></a></td></tr><tr><td width="33%"><a href="works/homkwan-10.webp"><img src="works/homkwan-10.webp" width="100%"/></a></td></tr></table>
 
 ### <code>[04]</code> LINKS
