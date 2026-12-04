@@ -66,6 +66,10 @@ email     = ""   # you@mail.com
 "Canva"          = 10
 "MS Office"      = 9
 
+[stack."PHOTO"]
+"Photography"    = 7
+"Lightroom"      = 6
+
 [stack."CODE / SIDE"]
 "Roblox Studio"  = 6
 "Python"         = 5
