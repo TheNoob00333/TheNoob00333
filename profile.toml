@@ -18,10 +18,10 @@ banner_image = ""                     # อยากใช้รูปแบน�
 chips    = ["INTERIOR DESIGNER", "3D VISUALIZER", "PART-TIME CODER"]
 
 # ลำดับหัวข้อ (ลบชื่อออก = ซ่อน, สลับลำดับได้)
-sections = ["about", "stack", "works", "gallery", "links", "allimages", "inprogress"]
+sections = ["about", "stack", "works", "process", "gallery", "links", "allimages", "inprogress"]
 
 about = [
-  "Interior design student who thinks in plans, sections and light.",
+  "Interior design student at KMUTNB who thinks in plans, sections and light.",
   "SketchUp / AutoCAD for drafting, 3ds Max + V-Ray / Corona for stills,",
   "D5 & Enscape for real-time walkthroughs, Ps / Ai for boards.",
   "Side quest: building Roblox games and small Python tools.",
@@ -81,7 +81,7 @@ email     = ""   # you@mail.com
 # image = รูปในโฟลเดอร์ works/  ·  link = ลิงก์ไป Behance/Canva/วิดีโอ
 [[works]]
 title = "บรรจบ { I I ) { — Poshtel"
-desc  = "Poshtel (posh hostel) that brings travellers together: sculpture lobby, scale-pattern dining, shared rooms, graffiti garden."
+desc  = "Poshtel in Songkhla Old Town where locals, street artists and travellers meet: reception gallery, dining, shared rooms, spa and an art garden."
 tools = "SketchUp · D5 Render · Photoshop"
 image = "works/banjob-01.webp"
 link  = ""
@@ -118,13 +118,19 @@ link  = ""
 [captions]
 "3dsmax-01"  = "DARK MASTER BEDROOM"
 "3dsmax-02"  = "WARM MASTER BEDROOM"
-"banjob-01"  = "LOBBY SCULPTURE"
-"banjob-02"  = "GRAFFITI GARDEN"
-"banjob-03"  = "RECEPTION LOUNGE"
-"banjob-04"  = "SHARED ROOM"
-"banjob-05"  = "DINING HALL"
-"banjob-06"  = "ART CORRIDOR"
-"banjob-07"  = "RESTAURANT"
+"banjob-01"  = "POSHTEL RECEPTION"
+"banjob-02"  = "OUTDOOR AREA"
+"banjob-03"  = "SPA RECEPTION"
+"banjob-04"  = "BEDROOM 2"
+"banjob-05"  = "DINING + CORRIDOR"
+"banjob-06"  = "RECEPTION GALLERY"
+"banjob-07"  = "DINING AREA"
+"banjob-08"  = "BEDROOM 1"
+"banjob-09"  = "HAND + FEET MASSAGE"
+"banjob-10"  = "SPA CORRIDOR"
+"banjob-11"  = "RESTING AREA"
+"banjob-12"  = "MASSAGE ROOM"
+"banjob-13"  = "EXTERIOR"
 "homkwan-01" = "TEA BAR - NIGHT"
 "homkwan-02" = "RESTROOM"
 "homkwan-03" = "MAIN DINING"
@@ -136,3 +142,13 @@ link  = ""
 "homkwan-09" = "UPPER DINING"
 "homkwan-10" = "FLOOR SEATING PAVILION"
 "homkwan-11" = "LOBBY"
+
+# ---------- คำบรรยายใต้แปลน/บอร์ด (โฟลเดอร์ process/ — ภาษาไทยได้) ----------
+[process_captions]
+"banjob-01" = "Location — Songkhla Old Town"
+"banjob-02" = "Concept — Intersection: ท้องถิ่น × พหุนิยม = บรรจบ"
+"banjob-03" = "Furniture layout plan — Floor 1"
+"banjob-04" = "Furniture layout plan — Floor 2"
+"banjob-05" = "Elevation A"
+"banjob-06" = "Section A"
+"banjob-07" = "A1 presentation board"
