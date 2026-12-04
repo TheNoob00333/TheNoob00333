@@ -1,4 +1,3 @@
-"""Builds assets/*.svg and README.md from profile.toml. Run: python gen.py"""
 import tomllib, pathlib, re, base64, urllib.request
 from html import escape as esc
 from urllib.parse import quote
@@ -6,10 +5,9 @@ from urllib.parse import quote
 ROOT = pathlib.Path(__file__).parent
 P = tomllib.loads((ROOT / "profile.toml").read_text(encoding="utf-8"))
 BLUE, DIM, OFF, WHITE, GREY = P.get("accent", "#2F6BFF"), "#0E1A33", "#101624", "#F2F2F2", "#7A8499"
-FENCE = "~" * 3  # code fence
+FENCE = "~" * 3
 MONO = "font-family=\"'JetBrains Mono','Courier New',monospace\""
 
-# 5x7 dot-matrix font, rows top->bottom
 F = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .-_/:!+#", """
 01110100011000111111100011000110001 11110100011000111110100011000111110 01110100011000010000100001000101110
 11110100011000110001100011000111110 11111100001000011110100001000011111 11111100001000011110100001000010000
@@ -30,7 +28,6 @@ F = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .-_/:!+#", """
 
 
 def dots(text, x, y, pitch, r, on=WHITE, off=None):
-    """Dot-matrix text; returns (svg, width). off= draws unlit dots too (Nothing look)."""
     out, cx = [], x
     for ch in text.upper():
         g = F.get(ch)
@@ -85,7 +82,7 @@ def banner():
 D = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/"
 CH = "https://static.chaos.com/images/assets/000/024/"
 FAV = "https://www.google.com/s2/favicons?sz=128&domain="
-LOGOS = {  # official colour icons by tool name; other tools try simple-icons, then a pixel monogram
+LOGOS = {
     "sketchup": FAV + "sketchup.com",
     "3dsmax": CH + "111/original/integrations-list-logo-3ds-max-32x32.svg",
     "vray": CH + "029/original/product-bar-icon-v-ray-color-40x40.svg",
@@ -119,14 +116,13 @@ def fetch(url):
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 profile-gen"})
         r = urllib.request.urlopen(req, timeout=15)
         body, ctype = r.read(), r.headers.get_content_type()
-        if ctype.startswith("image/") and len(body) > 300:  # tiny = favicon placeholder
+        if ctype.startswith("image/") and len(body) > 300:
             return f"data:{ctype};base64," + base64.b64encode(body).decode()
     except Exception:
-        pass  # offline / missing -> next source
+        pass
     return None
 
 
-# built-in camera icon (no brand logo for photography)
 CAMERA = "data:image/svg+xml;base64," + base64.b64encode(
     b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linejoin="round">'
     b'<path d="M8 7l1.4-2.6h5.2L16 7"/><rect x="2.5" y="7" width="19" height="13" rx="3"/><circle cx="12" cy="13.5" r="4"/>'
@@ -134,7 +130,6 @@ CAMERA = "data:image/svg+xml;base64," + base64.b64encode(
 
 
 def logo(tool):
-    """logos/<tool>.* (your upload) > official icon > simple-icons > None (monogram)."""
     for f in sorted((ROOT / "logos").glob("*")):
         if f.suffix.lower() in MIME and key(f.stem) == key(tool):
             return data_uri(f)
@@ -186,7 +181,6 @@ def no_signal():
 
 
 def caption(p):
-    """Dot-matrix room name chip for a slide, from [captions] in profile.toml."""
     cap = P.get("captions", {}).get(pathlib.Path(p).stem, "")
     if not cap:
         return ""
@@ -212,8 +206,7 @@ def stats():
 
 
 def slideshow(key, files):
-    """Animated crossfade SVG of a project's images (GitHub strips JS, SMIL still plays)."""
-    from PIL import Image  # installed by the workflow
+    from PIL import Image
     import io
     W, H, T, n = 1200, 675, 3.5, len(files)
     s, f = 1 / n, 0.12 / n
@@ -238,7 +231,7 @@ def slideshow(key, files):
             f'{corners(24, 24, W-24, H-24)}</svg>')
 
 
-LINKS = {  # key: (label, simple-icons logo)
+LINKS = {
     "instagram": ("Instagram", "instagram"), "behance": ("Behance", "behance"),
     "pinterest": ("Pinterest", "pinterest"), "linkedin": ("LinkedIn", "linkedin"),
     "facebook": ("Facebook", "facebook"), "tiktok": ("TikTok", "tiktok"),
@@ -268,7 +261,7 @@ def readme():
     links += [badge(l["label"], key(l["label"]), l["url"]) for l in P.get("more_links", []) if l.get("url")]
 
     works, used = [], {P.get("banner_image", "")}
-    todo = [w for w in P.get("works", []) if not w.get("image")]  # no picture yet -> IN PROGRESS list
+    todo = [w for w in P.get("works", []) if not w.get("image")]
     for w in P.get("works", []):
         if not w.get("image"):
             continue
@@ -284,12 +277,15 @@ def readme():
     names = {re.sub(r"-\d+$", "", pathlib.Path(w["image"]).stem): w["title"] for w in P.get("works", []) if w.get("image")}
     groups = {}
     for f in shots:
-        groups.setdefault(re.sub(r"-\d+$", "", f.stem), []).append(f)  # banjob-02.webp -> banjob
+        groups.setdefault(re.sub(r"-\d+$", "", f.stem), []).append(f)
     covers = {re.sub(r"-\d+$", "", pathlib.Path(w["image"]).stem): ROOT / w["image"] for w in P.get("works", []) if w.get("image")}
     for k, fs in groups.items():
         cover = [covers[k]] if k in covers and covers[k].exists() else []
         (ROOT / "assets" / f"slides-{k}.svg").write_text(slideshow(k, cover + fs), encoding="utf-8")
-    gallery = "\n\n".join(f"#### {esc(names.get(k, k))}\n" + f'<img src="assets/slides-{k}.svg" width="100%" alt="{esc(names.get(k, k))} slideshow"/>' for k in groups)
+    cells = [f'<td width="50%" valign="top"><b>{esc(names.get(k, k))}</b><br/><img src="assets/slides-{k}.svg" width="100%" alt="{esc(names.get(k, k))}"/></td>' for k in groups]
+    for i, c in enumerate(["skills", "activity"]):
+        cells.insert(i * 2, f'<td width="50%" valign="top"><b>{c.upper()}</b><br/><img src="assets/{c}.svg" width="100%" alt="{c}"/></td>')
+    gallery = grid_table(cells, 2)
     allimages = "\n\n".join(f"#### {esc(names.get(k, k))}\n" + grid_table(
         [f'<td width="33%"><a href="{quote("works/" + f.name)}"><img src="{quote("works/" + f.name)}" width="100%"/></a></td>' for f in fs], 3)
         for k, fs in groups.items())
@@ -310,7 +306,7 @@ def readme():
         "about": f"{FENCE}text\n> whoami\n{about}\n\n> status\n  {P['status']}  ·  {P['location']}\n{FENCE}",
         "stack": f'### <code>[#]</code> TOOLKIT\n<img src="assets/stack.svg" width="100%" alt="{esc(tools)}"/>',
         "works": "### <code>[#]</code> SELECTED WORKS\n" + grid_table(works, 2) if works else "",
-        "gallery": "### <code>[#]</code> MORE FROM EACH PROJECT\n" + gallery if gallery else "",
+        "gallery": "### <code>[#]</code> OVERVIEW\n" + gallery if gallery else "",
         "allimages": "### <code>[#]</code> ALL IMAGES\n" + allimages if allimages else "",
         "process": "### <code>[#]</code> DESIGN PROCESS\n" + process if process else "",
         "inprogress": "### <code>[#]</code> IN PROGRESS\n" + "\n".join(
@@ -327,14 +323,12 @@ def readme():
             body.append(b)
     chips = "&nbsp;·&nbsp;".join(f"<code>{esc(c)}</code>" for c in P.get("chips", []))
     banner_src = P.get("banner_image") or "assets/banner.svg"
-    return (f'<!-- AUTO-GENERATED by gen.py — edit profile.toml instead -->\n'
-            f'<p align="center"><img src="{esc(banner_src)}" width="100%" alt="{esc(P["name"])}"/></p>\n\n'
+    return (            f'<p align="center"><img src="{esc(banner_src)}" width="100%" alt="{esc(P["name"])}"/></p>\n\n'
             f'<p align="center">\n{chips}\n</p>\n\n<img src="assets/stats.svg" width="100%" alt="stats"/>\n\n' + "\n\n".join(body) +
             '\n\n<p align="center"><sub><code>● ● ● &nbsp;END OF TRANSMISSION&nbsp; ● ● ●</code></sub></p>\n')
 
 
 def scan():
-    """Animated 'profile scan' terminal card: halftone avatar + typed status rows + usage bars, all from [scan] in profile.toml."""
     from PIL import Image, ImageOps, ImageDraw
     import io
     S = P.get("scan", {})
@@ -344,7 +338,6 @@ def scan():
             "tools": sum(len(g) for g in P["stack"].values())}
     rows = [(k, str(v).format(**auto)) for k, v in S.get("rows", {}).items()]
     usage = list(S.get("usage", {}).items())
-    # left: halftone portrait from scan.image (repo file) or the GitHub avatar
     src = S.get("image", "")
     try:
         raw = (ROOT / src).read_bytes() if src else urllib.request.urlopen(
@@ -352,17 +345,17 @@ def scan():
                                    headers={"User-Agent": "profile-gen"}), timeout=15).read()
         rgba = Image.open(io.BytesIO(raw)).convert("RGBA")
         bg = Image.new("RGBA", rgba.size, "white")
-        im = ImageOps.autocontrast(ImageOps.fit(Image.alpha_composite(bg, rgba).convert("L"), (46, 46)))  # transparent -> white
+        im = ImageOps.autocontrast(ImageOps.fit(Image.alpha_composite(bg, rgba).convert("L"), (46, 46)))
         mask = Image.new("L", (46, 46), 0)
         ImageDraw.Draw(mask).ellipse((0, 0, 45, 45), fill=255)
     except Exception:
-        im = None  # offline / no avatar -> dot grid only
+        im = None
     px, x0, y0 = 9, 64, 108
     dots_ = []
     for j in range(46):
         for i in range(46):
             cx, cy = x0 + i * px, y0 + j * px
-            v = 0 if im is None or not mask.getpixel((i, j)) else 1 - im.getpixel((i, j)) / 255  # dark ink = lit
+            v = 0 if im is None or not mask.getpixel((i, j)) else 1 - im.getpixel((i, j)) / 255
             if v < 0.12:
                 dots_.append(f'<circle cx="{cx}" cy="{cy}" r="1.1" fill="{OFF}"/>')
             else:
@@ -370,7 +363,6 @@ def scan():
     ph = 46 * px
     beam = (f'<rect x="{x0-10}" y="{y0-10}" width="{ph+10}" height="36" fill="url(#bm)">'
             f'<animate attributeName="y" values="{y0-40};{y0+ph-10};{y0-40}" dur="4s" repeatCount="indefinite"/></rect>')
-    # right: rows typed in one by one, then usage meters filling
     rx, out, t = 600, [], 0.4
     for k, (key_, val) in enumerate(rows):
         y = 122 + k * 30
@@ -409,9 +401,87 @@ def scan():
             f'<tspan fill="{BLUE}"> ▮<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></tspan></text></svg>')
 
 
+def skills():
+    import math
+    W, H, cx, cy, R = 1200, 675, 600, 380, 190
+    cats = [(k, sum(v.values()) / max(1, len(v))) for k, v in P["stack"].items()]
+    n = len(cats)
+    pt = lambda i, r: (r * math.sin(2 * math.pi * i / n), -r * math.cos(2 * math.pi * i / n))
+    rings = "".join(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in (pt(i, R * s / 5) for i in range(n)))}" fill="none" stroke="#1C2A4D" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>' for s in range(1, 6))
+    axes = "".join(f'<line x1="0" y1="0" x2="{pt(i, R)[0]:.1f}" y2="{pt(i, R)[1]:.1f}" stroke="#1C2A4D"/>' for i in range(n))
+    shape = " ".join(f"{x:.1f},{y:.1f}" for x, y in (pt(i, R * v / 10) for i, (_, v) in enumerate(cats)))
+    nodes = "".join(f'<circle cx="{pt(i, R * v / 10)[0]:.1f}" cy="{pt(i, R * v / 10)[1]:.1f}" r="5" fill="{WHITE}"/>' for i, (_, v) in enumerate(cats))
+    labels = ""
+    for i, (k, v) in enumerate(cats):
+        x, y = pt(i, R + 44)
+        a = "middle" if abs(x) < 20 else ("start" if x > 0 else "end")
+        labels += (f'<text x="{x:.1f}" y="{y:.1f}" fill="{GREY}" font-size="26" letter-spacing="2" text-anchor="{a}" {MONO}>{esc(k)}</text>'
+                   f'<text x="{x:.1f}" y="{y + 34:.1f}" fill="{WHITE}" font-size="28" text-anchor="{a}" {MONO}>{v:.1f}</text>')
+    title, _ = dots("SKILL MAP", 0, 0, 7, 2.6, WHITE)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
+            f'<defs>{grid("sg", 16)}</defs><rect width="{W}" height="{H}" fill="#000"/><rect width="{W}" height="{H}" fill="url(#sg)" opacity=".5"/>'
+            f'{corners(24, 24, W-24, H-24)}<g transform="translate(56,52)">{title}</g>'
+            f'<g transform="translate({cx},{cy})">{rings}{axes}<g transform="scale(0)">'
+            f'<animateTransform attributeName="transform" type="scale" from="0" to="1" begin="0.3s" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/>'
+            f'<polygon points="{shape}" fill="{BLUE}" fill-opacity=".22" stroke="{BLUE}" stroke-width="3" stroke-linejoin="round"/>{nodes}</g>{labels}</g></svg>')
+
+
+def activity():
+    import datetime
+    user = P.get("scan", {}).get("github", "TheNoob00333")
+    days, total = [], 0
+    try:
+        html = urllib.request.urlopen(urllib.request.Request(f"https://github.com/users/{user}/contributions",
+                                      headers={"User-Agent": "profile-gen"}), timeout=20).read().decode("utf-8", "replace")
+        for td in re.findall(r"<td[^>]*ContributionCalendar-day[^>]*>", html):
+            d, lv = re.search(r'data-date="([\d-]+)"', td), re.search(r'data-level="(\d)"', td)
+            if d and lv:
+                days.append((d.group(1), int(lv.group(1))))
+        m = re.search(r"([\d,]+)\s+contributions?\s+in the last year", html)
+        total = int(m.group(1).replace(",", "")) if m else 0
+    except Exception:
+        pass
+    days.sort()
+    W, H, p, r = 1200, 675, 19, 7
+    lv_c = [OFF, "#14306A", "#1F4FB8", BLUE, "#9DB8FF"]
+    if not days:
+        today = datetime.date.today()
+        days = [((today - datetime.timedelta(days=i)).isoformat(), 0) for i in range(370, -1, -1)]
+    first = datetime.date.fromisoformat(days[0][0])
+    off = (first.weekday() + 1) % 7
+    x0, y0 = (W - 53 * p) / 2, 320
+    cols, months, seen = {}, [], set()
+    for d, lv in days:
+        dt = datetime.date.fromisoformat(d)
+        k = off + (dt - first).days
+        c, row = k // 7, k % 7
+        cols.setdefault(c, []).append(f'<circle cx="{x0 + c * p + p / 2:.1f}" cy="{y0 + row * p + p / 2:.1f}" r="{r}" fill="{lv_c[lv]}"/>')
+        if dt.day <= 7 and row == 0 and (dt.year, dt.month) not in seen:
+            seen.add((dt.year, dt.month))
+            months.append(f'<text x="{x0 + c * p:.1f}" y="{y0 - 16}" fill="{GREY}" font-size="20" {MONO}>{dt.strftime("%b").upper()}</text>')
+    cells = "".join(f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{0.3 + c * 0.025:.3f}s" dur="0.2s" fill="freeze"/>{"".join(v)}</g>' for c, v in sorted(cols.items()))
+    streak = best = 0
+    for _, lv in days:
+        streak = streak + 1 if lv else 0
+        best = max(best, streak)
+    cur = 0
+    for _, lv in reversed(days):
+        if not lv:
+            break
+        cur += 1
+    title, _ = dots("ACTIVITY", 0, 0, 7, 2.6, WHITE)
+    num, nw = dots(str(total), 0, 0, 13, 5, WHITE, OFF)
+    stat = "".join(f'<text x="{x}" y="536" fill="{GREY}" font-size="22" letter-spacing="2" text-anchor="middle" {MONO}>{a}</text>'
+                   f'<text x="{x}" y="590" fill="{WHITE}" font-size="40" text-anchor="middle" {MONO}>{b}</text>'
+                   for x, a, b in [(W / 2 - 360, "CURRENT STREAK", f"{cur}D"), (W / 2, "BEST STREAK", f"{best}D"),
+                                   (W / 2 + 360, "ACTIVE DAYS", sum(1 for _, lv in days if lv))])
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
+            f'<rect width="{W}" height="{H}" fill="#000"/>{corners(24, 24, W-24, H-24)}<g transform="translate(56,52)">{title}</g>'
+            f'<g transform="translate(56,128)">{num}</g><text x="{80 + nw}" y="210" fill="{BLUE}" font-size="26" letter-spacing="2" {MONO}>CONTRIBUTIONS / YEAR</text>'
+            f'{"".join(months)}{cells}{stat}</svg>')
+
+
 def watermark():
-    """Stamp P["watermark"] as a dot-matrix pill (Nothing style) on each image in works/ and process/ once;
-    assets/stamped.txt remembers stamped files so a rebuild never stamps twice."""
     from PIL import Image, ImageDraw
     import hashlib
     mark, log = P.get("watermark", "").upper(), ROOT / "assets" / "stamped.txt"
@@ -424,17 +494,17 @@ def watermark():
         if hashlib.sha1(f.read_bytes()).hexdigest() in done:
             continue
         im = Image.open(f).convert("RGBA")
-        S = 4  # draw 4x then shrink = smooth dots
-        p = max(3.0, im.width / 300) * S  # dot pitch
+        S = 4
+        p = max(3.0, im.width / 300) * S
         r, pad = p * 0.40, p * 2.0
         chars = [c for c in mark if c in G]
         tw, th = (6 * len(chars) - 1) * p, 7 * p
         w, h = pad * 2 + p * 4 + tw, pad * 2 + th
-        rgb, a = Image.new("RGB", (int(w), int(h))), Image.new("L", (int(w), int(h)), 0)  # colour + opacity drawn apart
+        rgb, a = Image.new("RGB", (int(w), int(h))), Image.new("L", (int(w), int(h)), 0)
         dc, da = ImageDraw.Draw(rgb), ImageDraw.Draw(a)
         for dd, fill, edge in ((dc, (6, 8, 14), acc), (da, 165, 210)):
             dd.rounded_rectangle((0, 0, w - 1, h - 1), radius=h / 2, fill=fill, outline=edge, width=int(S))
-        cy, cx = h / 2, pad + p * 0.6  # blue REC dot
+        cy, cx = h / 2, pad + p * 0.6
         dc.ellipse((cx - p * 0.9, cy - p * 0.9, cx + p * 0.9, cy + p * 0.9), fill=acc)
         da.ellipse((cx - p * 0.9, cy - p * 0.9, cx + p * 0.9, cy + p * 0.9), fill=255)
         x0 = pad + p * 4
@@ -458,10 +528,12 @@ if __name__ == "__main__":
     a.mkdir(exist_ok=True)
     (ROOT / "logos").mkdir(exist_ok=True)
     (ROOT / "works").mkdir(exist_ok=True)
-    watermark()  # before slideshows/README so they use stamped images
+    watermark()
     (a / "banner.svg").write_text(banner(), encoding="utf-8")
     (a / "stack.svg").write_text(stack(), encoding="utf-8")
     (a / "stats.svg").write_text(stats(), encoding="utf-8")
+    (a / "skills.svg").write_text(skills(), encoding="utf-8")
+    (a / "activity.svg").write_text(activity(), encoding="utf-8")
     (a / "scan.svg").write_text(scan(), encoding="utf-8")
     (a / "no-signal.svg").write_text(no_signal(), encoding="utf-8")
     (ROOT / "README.md").write_text(readme(), encoding="utf-8")
