@@ -19,7 +19,7 @@ banner_image = ""                     # อยากใช้รูปแบน�
 chips    = ["INTERIOR DESIGNER", "3D VISUALIZER", "PART-TIME CODER"]
 
 # ลำดับหัวข้อ (ลบชื่อออก = ซ่อน, สลับลำดับได้)
-sections = ["plan", "about", "stack", "works", "process", "gallery", "allimages", "inprogress", "links"]
+sections = ["about", "stack", "works", "process", "gallery", "allimages", "inprogress", "links"]
 
 
 about = [
