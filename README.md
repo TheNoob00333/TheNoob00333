@@ -44,6 +44,7 @@
 ### <code>[05]</code> LINKS
 <p>
 <a href="https://www.instagram.com/tnb_gato331"><img src="https://img.shields.io/badge/Instagram-000000?style=for-the-badge&logo=instagram&logoColor=2F6BFF" alt="Instagram"/></a>
+<a href="mailto:yppk51ppap@gmail.com"><img src="https://img.shields.io/badge/Email-000000?style=for-the-badge&logo=gmail&logoColor=2F6BFF" alt="Email"/></a>
 </p>
 
 ### <code>[06]</code> ALL IMAGES
