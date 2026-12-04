@@ -303,6 +303,7 @@ def readme():
     about = "\n".join(f"  {l}" for l in P.get("about", []))
     tools = ", ".join(t for g in P["stack"].values() for t in g)
     blocks = {
+        "gato": '<p align="center"><a href="https://github.com/TheNoob00333/Gato"><img src="assets/gato.svg" width="100%" alt="Gato"/></a></p>',
         "scan": '<img src="assets/scan.svg" width="100%" alt="Profile scan: ' + esc(P["name"]) + '"/>' if P.get("scan") else "",
         "about": f"{FENCE}text\n> whoami\n{about}\n\n> status\n  {P['status']}  ·  {P['location']}\n{FENCE}",
         "stack": f'### <code>[#]</code> TOOLKIT\n<img src="assets/stack.svg" width="100%" alt="{esc(tools)}"/>',
@@ -503,6 +504,75 @@ def activity():
             f'<text x="100" y="870" fill="{BLUE}" font-size="26" letter-spacing="2" {MONO}>ACTIVE DAYS / MONTH</text>{bars}</svg>')
 
 
+def gato_sprite(path, size=760, cells=88):
+    from PIL import Image, ImageDraw
+    import io
+    im = Image.open(path).convert("RGBA")
+    bb = im.getbbox()
+    im = im.crop(bb)
+    side = max(im.size)
+    sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    sq.paste(im, ((side - im.width) // 2, side - im.height))
+    small = sq.resize((cells, cells), Image.BOX)
+    S = 3
+    p = size * S / cells
+    out = Image.new("RGBA", (size * S, size * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(out)
+    acc = tuple(int(BLUE[i:i + 2], 16) for i in (1, 3, 5))
+    px = small.load()
+    a = lambda x, y: px[x, y][3] if 0 <= x < cells and 0 <= y < cells else 0
+    import colorsys
+    for y in range(cells):
+        for x in range(cells):
+            r, g, b, al = px[x, y]
+            cx, cy, rr = (x + .5) * p, (y + .5) * p, p * .4
+            if al < 110:
+                if (x - cells / 2) ** 2 + (y - cells * .55) ** 2 < (cells * .47) ** 2:
+                    d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=(20, 32, 70, 255))
+                continue
+            h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+            if min(a(x - 1, y), a(x + 1, y), a(x, y - 1), a(x, y + 1)) < 110:
+                c = acc
+            elif l < .3 and s < .35:
+                c = (6, 8, 14) if l < .16 else (70, 76, 92)
+            else:
+                c = tuple(int(v * 255) for v in colorsys.hls_to_rgb(h, max(l, .45), max(s, .6)))
+            d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=c + (255,))
+    out = out.resize((size, size), Image.LANCZOS)
+    buf = io.BytesIO()
+    out.save(buf, "PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def gato():
+    G = P.get("gato", {})
+    idle, talk = ROOT / G.get("idle", "assets/gato-idle.png"), ROOT / G.get("talk", "assets/gato-talk.png")
+    if not idle.exists():
+        return ""
+    W, H, sz = 1200, 560, 400
+    a = gato_sprite(idle, sz)
+    b = gato_sprite(talk, sz) if talk.exists() else a
+    x, y = (W - sz) / 2, 70
+    T = 4
+    say, sw = dots(G.get("say", "MEOW"), 0, 0, 7, 2.7, WHITE)
+    heart = '<path d="M0 6C0 -2 10 -2 10 4C10 -2 20 -2 20 6C20 12 10 18 10 20C10 18 0 12 0 6Z" fill="' + BLUE + '"/>'
+    bub_x = x + sz - 40
+    swap = f'dur="{T}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.72;0.9;1"'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
+            f'<defs>{grid("gg", 14)}</defs><rect width="{W}" height="{H}" rx="24" fill="#000"/><rect width="{W}" height="{H}" rx="24" fill="url(#gg)"/>'
+            f'{corners(24, 24, W-24, H-24)}'
+            f'<ellipse cx="{W/2}" cy="{y + sz + 4}" rx="120" ry="14" fill="{BLUE}" opacity=".18">'
+            f'<animate attributeName="rx" values="120;104;120" dur="1.6s" repeatCount="indefinite"/></ellipse>'
+            f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="1.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/>'
+            f'<image href="{a}" x="{x}" y="{y}" width="{sz}" height="{sz}"><animate attributeName="opacity" values="1;0;1;1" {swap}/></image>'
+            f'<image href="{b}" x="{x}" y="{y}" width="{sz}" height="{sz}" opacity="0"><animate attributeName="opacity" values="0;1;0;0" {swap}/></image></g>'
+            f'<g opacity="0"><animate attributeName="opacity" values="0;1;0;0" {swap}/>'
+            f'<rect x="{bub_x}" y="96" width="{sw + 84}" height="76" rx="38" fill="#000" stroke="{BLUE}" stroke-width="2"/>'
+            f'<g transform="translate({bub_x + 26},114)">{say}</g><g transform="translate({bub_x + sw + 40},124)">{heart}</g></g>'
+            f'<text x="{W/2}" y="{H - 40}" fill="{GREY}" font-size="16" letter-spacing="4" text-anchor="middle" {MONO}>{esc(G.get("caption", "GATO // DESKTOP CAT"))}</text>'
+            f'</svg>')
+
+
 def watermark():
     from PIL import Image, ImageDraw
     import hashlib
@@ -554,6 +624,7 @@ if __name__ == "__main__":
     (a / "banner.svg").write_text(banner(), encoding="utf-8")
     (a / "stack.svg").write_text(stack(), encoding="utf-8")
     (a / "stats.svg").write_text(stats(), encoding="utf-8")
+    (a / "gato.svg").write_text(gato(), encoding="utf-8")
     (a / "skills.svg").write_text(skills(), encoding="utf-8")
     (a / "activity.svg").write_text(activity(), encoding="utf-8")
     (a / "scan.svg").write_text(scan(), encoding="utf-8")
