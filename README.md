@@ -7,7 +7,7 @@
 <img src="assets/stats.svg" width="100%" alt="stats"/>
 
 <details>
-<summary><img src="assets/gato.svg" width="100%" alt="Gato - click for more info"/></summary>
+<summary><a name="gato"><img src="assets/gato.svg" width="100%" alt="Gato - click for more info"/></a></summary>
 
 ### <code>[01]</code> TOOLKIT
 <img src="assets/stack.svg" width="100%" alt="SketchUp, AutoCAD, 3ds Max, V-Ray, Corona, Enscape, D5 Render, Photoshop, Illustrator, Canva, MS Office, Photography, Lightroom, Roblox Studio, Python, HTML, C#, C++"/>
