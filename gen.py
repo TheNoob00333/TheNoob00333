@@ -323,20 +323,21 @@ def readme():
             if "[#]" in b:
                 n += 1
                 b = b.replace("[#]", f"[{n:02d}]")
+            if sec in P.get("collapse", []) and g_on:
+                hidden.append(b)
+                continue
             if sec in P.get("collapse", []) and b.startswith("### "):
-                if g_on:
-                    hidden.append(b)
-                    continue
                 head, _, rest = b.partition("\n")
                 b = f"<details>\n<summary><b>{head[4:]}</b> &nbsp;<sub>▸ CLICK TO EXPAND</sub></summary>\n\n{rest}\n\n</details>"
             body.append(b)
     if g_on and hidden:
+        hidden.insert(0, '<img src="assets/stats.svg" width="100%" alt="stats"/>')
         i = body.index(blocks["gato"])
         body[i] = f'<details>\n<summary>{blocks["gato"]}</summary>\n\n' + "\n\n".join(hidden) + "\n\n</details>"
     chips = "&nbsp;·&nbsp;".join(f"<code>{esc(c)}</code>" for c in P.get("chips", []))
     banner_src = P.get("banner_image") or "assets/banner.svg"
     return (            f'<p align="center"><img src="{esc(banner_src)}" width="100%" alt="{esc(P["name"])}"/></p>\n\n'
-            f'<p align="center">\n{chips}\n</p>\n\n<img src="assets/stats.svg" width="100%" alt="stats"/>\n\n' + "\n\n".join(body) +
+            f'<p align="center">\n{chips}\n</p>\n\n' + ("" if g_on and hidden else '<img src="assets/stats.svg" width="100%" alt="stats"/>\n\n') + "\n\n".join(body) +
             '\n\n<p align="center"><sub><code>● ● ● &nbsp;END OF TRANSMISSION&nbsp; ● ● ●</code></sub></p>\n')
 
 
