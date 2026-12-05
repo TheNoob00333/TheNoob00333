@@ -303,7 +303,7 @@ def readme():
     about = "\n".join(f"  {l}" for l in P.get("about", []))
     tools = ", ".join(t for g in P["stack"].values() for t in g)
     blocks = {
-        "gato": '<img src="assets/gato.svg" width="100%" alt="Gato - click for more info"/>',
+        "gato": '<a name="gato"><img src="assets/gato.svg" width="100%" alt="Gato - click for more info"/></a>',
         "scan": '<img src="assets/scan.svg" width="100%" alt="Profile scan: ' + esc(P["name"]) + '"/>' if P.get("scan") else "",
         "about": f"{FENCE}text\n> whoami\n{about}\n\n> status\n  {P['status']}  ·  {P['location']}\n{FENCE}",
         "stack": f'### <code>[#]</code> TOOLKIT\n<img src="assets/stack.svg" width="100%" alt="{esc(tools)}"/>',
