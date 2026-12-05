@@ -303,7 +303,7 @@ def readme():
     about = "\n".join(f"  {l}" for l in P.get("about", []))
     tools = ", ".join(t for g in P["stack"].values() for t in g)
     blocks = {
-        "gato": '<p align="center"><a href="https://github.com/TheNoob00333/Gato"><img src="assets/gato.svg" width="100%" alt="Gato"/></a></p>',
+        "gato": '<img src="assets/gato.svg" width="100%" alt="Gato - click for more info"/>',
         "scan": '<img src="assets/scan.svg" width="100%" alt="Profile scan: ' + esc(P["name"]) + '"/>' if P.get("scan") else "",
         "about": f"{FENCE}text\n> whoami\n{about}\n\n> status\n  {P['status']}  ·  {P['location']}\n{FENCE}",
         "stack": f'### <code>[#]</code> TOOLKIT\n<img src="assets/stack.svg" width="100%" alt="{esc(tools)}"/>',
@@ -315,6 +315,7 @@ def readme():
             f"- **{esc(w['title'])}** — {esc(w.get('desc', ''))} <sub><code>{esc(w.get('tools', ''))}</code></sub>" for w in todo) if todo else "",
         "links": "### <code>[#]</code> LINKS\n<p>\n" + ("\n".join(links) or "<sub><code>LINKS LOADING…</code></sub>") + "\n</p>",
     }
+    hidden, g_on = [], "gato" in P.get("sections", []) and bool(blocks.get("gato"))
     body, n = [], 0
     for sec in P.get("sections", list(blocks)):
         b = blocks.get(sec, "")
@@ -323,9 +324,15 @@ def readme():
                 n += 1
                 b = b.replace("[#]", f"[{n:02d}]")
             if sec in P.get("collapse", []) and b.startswith("### "):
+                if g_on:
+                    hidden.append(b)
+                    continue
                 head, _, rest = b.partition("\n")
                 b = f"<details>\n<summary><b>{head[4:]}</b> &nbsp;<sub>▸ CLICK TO EXPAND</sub></summary>\n\n{rest}\n\n</details>"
             body.append(b)
+    if g_on and hidden:
+        i = body.index(blocks["gato"])
+        body[i] = f'<details>\n<summary>{blocks["gato"]}</summary>\n\n' + "\n\n".join(hidden) + "\n\n</details>"
     chips = "&nbsp;·&nbsp;".join(f"<code>{esc(c)}</code>" for c in P.get("chips", []))
     banner_src = P.get("banner_image") or "assets/banner.svg"
     return (            f'<p align="center"><img src="{esc(banner_src)}" width="100%" alt="{esc(P["name"])}"/></p>\n\n'
@@ -558,6 +565,7 @@ def gato():
     x, y = (W - sz) / 2, 70
     T = 4
     say, sw = dots(G.get("say", "MEOW"), 0, 0, 7, 2.7, WHITE)
+    btxt, bw = dots(G.get("button", "MORE INFO"), 0, 0, 4, 1.6, WHITE)
     heart = '<path d="M0 6C0 -2 10 -2 10 4C10 -2 20 -2 20 6C20 12 10 18 10 20C10 18 0 12 0 6Z" fill="' + BLUE + '"/>'
     bub_x = x + sz - 40
     swap = f'dur="{T}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.72;0.9;1"'
@@ -572,6 +580,9 @@ def gato():
             f'<g opacity="0"><animate attributeName="opacity" values="0;1;0;0" {swap}/>'
             f'<rect x="{bub_x}" y="96" width="{sw + 84}" height="76" rx="38" fill="#000" stroke="{BLUE}" stroke-width="2"/>'
             f'<g transform="translate({bub_x + 26},114)">{say}</g><g transform="translate({bub_x + sw + 40},124)">{heart}</g></g>'
+            f'<g><animate attributeName="opacity" values="1;.45;1" dur="1.4s" repeatCount="indefinite"/>'
+            f'<rect x="{x + sz + 40}" y="318" width="{bw + 84}" height="60" rx="30" fill="#000" stroke="{BLUE}" stroke-width="2.5"/>'
+            f'<path d="M{x + sz + 64} 336l18 12l-18 12z" fill="{BLUE}"/><g transform="translate({x + sz + 96},335)">{btxt}</g></g>'
             f'<text x="{W/2}" y="{H - 40}" fill="{GREY}" font-size="16" letter-spacing="4" text-anchor="middle" {MONO}>{esc(G.get("caption", "GATO // DESKTOP CAT"))}</text>'
             f'</svg>')
 
