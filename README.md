@@ -4,10 +4,10 @@
 <code>INTERIOR DESIGNER</code>&nbsp;·&nbsp;<code>3D VISUALIZER</code>&nbsp;·&nbsp;<code>PART-TIME CODER</code>
 </p>
 
-<img src="assets/stats.svg" width="100%" alt="stats"/>
-
 <details>
 <summary><a name="gato"><img src="assets/gato.svg" width="100%" alt="Gato - click for more info"/></a></summary>
+
+<img src="assets/stats.svg" width="100%" alt="stats"/>
 
 ### <code>[01]</code> TOOLKIT
 <img src="assets/stack.svg" width="100%" alt="SketchUp, AutoCAD, 3ds Max, V-Ray, Corona, Enscape, D5 Render, Photoshop, Illustrator, Canva, MS Office, Photography, Lightroom, Roblox Studio, Python, HTML, C#, C++"/>
