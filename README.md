@@ -35,6 +35,7 @@ I'm an interior design student at **KMUTNB (King Mongkut's University of Technol
 
 ### <code>[05]</code> IN PROGRESS
 - **Tourist Service Point — Bang Krachao:** a rest stop and information point at Bang Nam Phueng floating market. <sub><code>SketchUp · D5 · Canva</code></sub>
+- **Project Summon RPG:** an anime summon RPG I'm building in Roblox Studio (Luau). <sub><code>Roblox Studio · Luau</code></sub>
 
 ### <code>[06]</code> OVERVIEW
 <table><tr><td width="50%" valign="top"><img src="assets/skills.svg" width="100%" alt="skills"/><br/><img src="assets/stats.svg" width="100%" alt="stats"/><br/><img src="assets/activity.svg" width="100%" alt="activity"/></td><td width="50%" valign="top"><img src="assets/slides-3dsmax.svg" width="100%" alt="Bedroom Series — 3ds Max"/><br/><img src="assets/slides-banjob.svg" width="100%" alt="บรรจบ { I I ) { — Poshtel"/><br/><img src="assets/slides-ferrari.svg" width="100%" alt="Ferrari — Brand Space"/><br/><img src="assets/slides-homkwan.svg" width="100%" alt="ฮอมขวัญ — Hom Kwan"/></td></tr></table>
