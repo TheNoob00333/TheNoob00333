@@ -17,6 +17,7 @@ I'm an interior design student at **KMUTNB (King Mongkut's University of Technol
 - **Visualization:** 3ds Max + V-Ray / Corona for stills; D5 Render and Enscape for real-time walkthroughs
 - **Presentation:** Photoshop, Illustrator, Canva, Lightroom
 - **Code:** Python and Roblox Studio (Luau), plus some HTML, C# and C++
+- **English:** TOEIC 645 (Listening 335 · Reading 310), CEFR level B1 · November 2026
 
 📍 Thailand · **Currently looking for an interior design / 3D visualization internship**
 
