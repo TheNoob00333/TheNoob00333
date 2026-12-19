@@ -76,5 +76,5 @@ I'm an interior design student at **KMUTNB (King Mongkut's University of Technol
 </details>
 
 ---
-<p align="center"><sub>Last updated: 2026-12-14</sub></p>
+<p align="center"><sub>Last updated: 2026-12-19</sub></p>
 <p align="center"><sub>Open to internship opportunities in interior design and 3D visualization · <a href="mailto:yppk51ppap@gmail.com">yppk51ppap@gmail.com</a></sub></p>
